@@ -1,4 +1,4 @@
-import juice from "../../../vendor/juice/juice.js";
+import { JUICE_ROOT, juice } from "./juice-root.js";
 import { renderContent, renderSidebar, renderSidebarTemplate, renderTemplate, renderSourceTemplate, getContent } from "./render.js";
 import { getSectionClasses, getSectionFolders, normalizeSection } from "./section-manifest.js";
 import {
@@ -13,7 +13,19 @@ import { highlightSource } from "./source-highlight.js";
 
 window.juice = juice;
 
-const JUICE_ROOT = new URL("../../../vendor/juice/", import.meta.url);
+function showJuiceMissingMessage() {
+    const content = document.getElementById("content");
+    if (!content) return;
+    content.innerHTML =
+        '<div class="juice-missing-message"><h1>Juice repo not found</h1>' +
+        '<p>Please set the juice repo path in <code>juice.config.mjs</code>.</p></div>';
+}
+
+if (!juice || !JUICE_ROOT) {
+    showJuiceMissingMessage();
+    await new Promise(() => {});
+}
+
 const dom = {};
 const m = await juice.import("core/Template", "Template.mjs");
 const Template = m.default;

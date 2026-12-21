@@ -25,6 +25,34 @@ body {
     color: var(--color-text);
 }
 
+/* Missing Juice repo message */
+.juice-missing-message {
+    margin: 4rem auto;
+    max-width: 560px;
+    padding: 2rem;
+    background: var(--card-background);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    text-align: center;
+}
+
+.juice-missing-message h1 {
+    margin: 0 0 0.75rem;
+    font-size: 1.5rem;
+}
+
+.juice-missing-message p {
+    margin: 0;
+    color: var(--color-muted);
+}
+
+.juice-missing-message code {
+    padding: 0.1rem 0.35rem;
+    border-radius: 4px;
+    background: var(--code-background);
+    font-family: var(--mono-font);
+}
+
 /* Top bar */
 body > header {
     height: 60px;

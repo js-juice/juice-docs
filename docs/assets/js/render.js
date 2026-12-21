@@ -1,6 +1,9 @@
-import juice from "../../../vendor/juice/juice.js";
-const m = await juice.import("core/Template", "Template.mjs");
-const Template = m.default;
+import { juice, JUICE_ERROR } from "./juice-root.js";
+let Template = null;
+if (juice) {
+    const m = await juice.import("core/Template", "Template.mjs");
+    Template = m.default;
+}
 
 const dom = {};
 
@@ -12,22 +15,23 @@ dom.sidebar = document.getElementById("sidebar");
 dom.sidebarMenu = document.getElementById("sidebar-menu");
 dom.sourcePanel = document.getElementById("source-panel");
 
-const contentTemplate = new Template({
+const contentTemplate = Template ? new Template({
     root: TPL_DIR,
     container: dom.content
-});
+}) : null;
 
-const sidebarTemplate = new Template({
+const sidebarTemplate = Template ? new Template({
     root: TPL_DIR,
     container: dom.sidebarMenu
-});
+}) : null;
 
-const sourceTemplate = new Template({
+const sourceTemplate = Template ? new Template({
     root: TPL_DIR,
     container: dom.sourcePanel
-});
+}) : null;
 
 export async function renderTemplate(tpl, context = {}) {
+    if (!contentTemplate) throw new Error(JUICE_ERROR);
     if (!tpl.endsWith(".html")) tpl += ".html";
     const html = await contentTemplate.render("./" + tpl, context);
     dom.content.innerHTML = html;
@@ -45,6 +49,7 @@ export async function renderContent(jsonPath, tpl = "content.html") {
 }
 
 export async function renderSidebarTemplate(tpl, context = {}) {
+    if (!sidebarTemplate) throw new Error(JUICE_ERROR);
     if (!tpl.endsWith(".html")) tpl += ".html";
     const html = await sidebarTemplate.render("./" + tpl, context);
     dom.sidebarMenu.innerHTML = html;
@@ -60,6 +65,7 @@ export async function renderSidebar(jsonPath, tpl = "sidebar.html") {
 }
 
 export async function renderSourceTemplate(context = {}) {
+    if (!sourceTemplate) throw new Error(JUICE_ERROR);
     const html = await sourceTemplate.render("./source-panel.html", context);
     dom.sourcePanel.innerHTML = html;
     return html;
