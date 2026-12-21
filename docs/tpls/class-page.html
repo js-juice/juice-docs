@@ -1,0 +1,75 @@
+<header class="page-hero">
+    <span class="page-kicker">{{section}} · {{kindLabel}}</span>
+    <h1>{{title}}</h1>
+    <p class="page-path">{{path}}</p>
+</header>
+<main class="class-page">
+    <p class="class-error">{{error}}</p>
+    <p class="class-overview-description">{{description}}</p>
+    {{moduleTagsHtml}}
+    <p class="class-meta">{{metaText}}</p>
+
+    {each classes as cls{
+    <section class="class-overview">
+        <h2 class="class-title">{{cls.iconHtml}}{{cls.name}}</h2>
+        <p class="class-description">{{cls.description}}</p>
+        {{cls.tagsHtml}}
+        <p class="class-meta">{{cls.metaText}}</p>
+        {each cls.sections as section{
+        <div class="member-group">
+            <h3>{{section.title}}</h3>
+            <ul class="class-members">
+                {each section.items as item{
+                <li class="class-member">
+                    <code class="member-signature">{{item.signature}}</code>
+                    <p class="member-description">{{item.description}}</p>
+                    <p class="member-tags">{{item.tagsText}}</p>
+                    <p class="member-returns">{{item.returnsText}}</p>
+                    <ul class="member-params">
+                        {each item.params as param{
+                        <li class="member-param">
+                            <code class="param-name">{{param.name}}</code>
+                            <span class="param-type">{{param.type}}</span>
+                            <span class="param-optional">{{param.optionalText}}</span>
+                            <span class="param-default">{{param.defaultText}}</span>
+                            <span class="param-description">{{param.description}}</span>
+                        </li>
+                        }}
+                    </ul>
+                    <pre class="member-example">{{item.example}}</pre>
+                </li>
+                }}
+            </ul>
+        </div>
+        }}
+    </section>
+    }}
+
+    {each moduleSections as section{
+    <section class="module-section">
+        <h2 class="module-title">{{section.iconHtml}}{{section.title}}</h2>
+        <ul class="class-members">
+            {each section.items as item{
+            <li class="class-member">
+                <code class="member-signature">{{item.signature}}</code>
+                <p class="member-description">{{item.description}}</p>
+                <p class="member-tags">{{item.tagsText}}</p>
+                <p class="member-returns">{{item.returnsText}}</p>
+                <ul class="member-params">
+                    {each item.params as param{
+                    <li class="member-param">
+                        <code class="param-name">{{param.name}}</code>
+                        <span class="param-type">{{param.type}}</span>
+                        <span class="param-optional">{{param.optionalText}}</span>
+                        <span class="param-default">{{param.defaultText}}</span>
+                        <span class="param-description">{{param.description}}</span>
+                    </li>
+                    }}
+                </ul>
+                <pre class="member-example">{{item.example}}</pre>
+            </li>
+            }}
+        </ul>
+    </section>
+    }}
+</main>

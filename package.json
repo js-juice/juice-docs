@@ -1,0 +1,24 @@
+{
+  "name": "juice-docs",
+  "version": "1.0.0",
+  "description": "JS Juice Documentation",
+  "homepage": "https://github.com/js-juice/juice-docs#readme",
+  "bugs": {
+    "url": "https://github.com/js-juice/juice-docs/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/js-juice/juice-docs.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "example": "examples"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}

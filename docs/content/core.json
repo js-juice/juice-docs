@@ -1,0 +1,7 @@
+{
+    "tpl": "juice-section",
+    "section": "Core",
+    "description": "Juice JS Core: the foundation of the Juice.js ecosystem.",
+    "content": "Juice.js Core is the foundation of the Juice.js ecosystem, providing the underlying architecture, utilities, and essential functionality that power its development libraries and interactive components. Designed around modularity and extensibility, Core establishes a consistent environment for managing objects, handling operations, and connecting the different systems within the framework. It serves as the central building block upon which additional capabilities can be developed, allowing developers to extend functionality without sacrificing organization, performance, or control.",
+    "precompose": []
+}

@@ -1,0 +1,130 @@
+<header class="page-hero">
+    <span class="page-kicker">{{section}} · Component</span>
+    <h1>{{title}}</h1>
+    <p class="page-path">{{path}}</p>
+</header>
+<main class="class-page component-page">
+    <p class="class-error">{{error}}</p>
+    <p class="class-overview-description">{{description}}</p>
+    {{moduleTagsHtml}}
+
+    {each componentPanels as comp{
+    <section class="component-panel">
+        <div class="component-panel-head">
+            <span class="component-badge">Component</span>
+            <h2 class="component-name">{{comp.iconHtml}}{{comp.name}}</h2>
+            <p class="component-description">{{comp.description}}</p>
+            {{comp.tagsHtml}}
+            <p class="component-features">{{comp.featuresText}}</p>
+        </div>
+        <div class="component-preview" data-file="{{comp.file}}" data-tag="{{comp.tag}}" data-attributes="{{comp.previewAttributes}}" data-preview-url="{{comp.previewUrl}}" data-preview-height="{{comp.previewHeight}}" data-preview-markup="{{comp.previewMarkup}}">
+            <div class="component-preview-head">
+                <span class="component-label">Live preview</span>
+                <code class="component-preview-markup">{{comp.previewMarkup}}</code>
+            </div>
+            <div class="component-preview-canvas">
+                <div class="component-preview-mount"></div>
+            </div>
+            <p class="component-preview-status"></p>
+        </div>
+        <div class="component-highlight-row">
+            <div class="component-tag-card">
+                <span class="component-label">Element tag</span>
+                <code class="component-tag">{{comp.tagDisplay}}</code>
+            </div>
+            <div class="component-usage-card">
+                <span class="component-label">Add it to a page</span>
+                <pre class="component-usage-code">{{comp.usage}}</pre>
+            </div>
+        </div>
+        {{comp.valueFormatsHtml}}
+        {{comp.configHtml}}
+        <div class="component-attributes">
+            <h3>Component Properties &amp; Attributes</h3>
+            <div class="attributes-table-wrap">
+                <table class="attributes-table">
+                    <thead>
+                        <tr><th>Attribute</th><th>Type</th><th>Default</th><th>Constraints</th><th>Description</th></tr>
+                    </thead>
+                    <tbody>
+                        {each comp.attributes as attr{
+                        <tr>
+                            <td><code>{{attr.name}}</code></td>
+                            <td>{{attr.type}}</td>
+                            <td><code>{{attr.default}}</code></td>
+                            <td>{{attr.constraints}}</td>
+                            <td>{{attr.description}}</td>
+                        </tr>
+                        }}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {{comp.cssVariablesHtml}}
+    </section>
+    }}
+
+    {each classes as cls{
+    <section class="class-overview">
+        <h2 class="class-title">{{cls.iconHtml}}{{cls.name}}</h2>
+        <p class="class-description">{{cls.description}}</p>
+        {{cls.tagsHtml}}
+        <p class="class-meta">{{cls.metaText}}</p>
+        {each cls.sections as section{
+        <div class="member-group">
+            <h3>{{section.title}}</h3>
+            <ul class="class-members">
+                {each section.items as item{
+                <li class="class-member">
+                    <code class="member-signature">{{item.signature}}</code>
+                    <p class="member-description">{{item.description}}</p>
+                    <p class="member-tags">{{item.tagsText}}</p>
+                    <p class="member-returns">{{item.returnsText}}</p>
+                    <ul class="member-params">
+                        {each item.params as param{
+                        <li class="member-param">
+                            <code class="param-name">{{param.name}}</code>
+                            <span class="param-type">{{param.type}}</span>
+                            <span class="param-optional">{{param.optionalText}}</span>
+                            <span class="param-default">{{param.defaultText}}</span>
+                            <span class="param-description">{{param.description}}</span>
+                        </li>
+                        }}
+                    </ul>
+                    <pre class="member-example">{{item.example}}</pre>
+                </li>
+                }}
+            </ul>
+        </div>
+        }}
+    </section>
+    }}
+
+    {each moduleSections as section{
+    <section class="module-section">
+        <h2 class="module-title">{{section.iconHtml}}{{section.title}}</h2>
+        <ul class="class-members">
+            {each section.items as item{
+            <li class="class-member">
+                <code class="member-signature">{{item.signature}}</code>
+                <p class="member-description">{{item.description}}</p>
+                <p class="member-tags">{{item.tagsText}}</p>
+                <p class="member-returns">{{item.returnsText}}</p>
+                <ul class="member-params">
+                    {each item.params as param{
+                    <li class="member-param">
+                        <code class="param-name">{{param.name}}</code>
+                        <span class="param-type">{{param.type}}</span>
+                        <span class="param-optional">{{param.optionalText}}</span>
+                        <span class="param-default">{{param.defaultText}}</span>
+                        <span class="param-description">{{param.description}}</span>
+                    </li>
+                    }}
+                </ul>
+                <pre class="member-example">{{item.example}}</pre>
+            </li>
+            }}
+        </ul>
+    </section>
+    }}
+</main>
