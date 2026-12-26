@@ -2014,6 +2014,7 @@ function classToView(cls, selected, filePath = "", previewText = "", previewTarg
             file: escapeHTML(filePath),
             previewUrl: escapeHTML(previewTarget),
             previewHeight: escapeHTML(previewHeight),
+            previewWrap: "",
             previewAttributes: escapeHTML(JSON.stringify(previewPairs)),
             previewMarkup: escapeHTML(previewTarget || previewMarkup),
             description: escapeHTML(cls.description || ""),

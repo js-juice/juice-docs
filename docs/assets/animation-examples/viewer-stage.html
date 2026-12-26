@@ -1,0 +1,175 @@
+<style>
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: transparent;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+    display: flex;
+    flex-direction: column;
+}
+body > animation-stage,
+body > .viewport,
+body > .example-stage {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: auto !important;
+}
+body > animation-stage {
+    height: auto !important;
+}
+.example-controls {
+    flex: 0 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 6px 10px;
+    background: #0e1726;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.example-controls timeline-controls {
+    display: block;
+    width: 100%;
+    max-width: 720px;
+}
+
+.viewport {
+    position: relative;
+    height: 100%;
+    border: 1px solid #d8e2f1;
+    border-radius: 10px;
+    overflow: hidden;
+    background: radial-gradient(circle at 20% 20%, #273b60 0%, #101a2b 100%);
+}
+
+animation-viewer {
+    position: absolute;
+    inset: 0;
+}
+
+animation-stage {
+    position: absolute;
+    inset: 0;
+    background: rgba(18, 34, 56, 0.58);
+}
+
+demo-moving-stage {
+    position: absolute;
+    inset: 0;
+    
+}
+
+.world-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+    background-size: 32px 32px;
+}
+
+.probe {
+    position: absolute;
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    left: 50%;
+    top: 50%;
+    background: linear-gradient(140deg, #b2ff59 0%, #43a047 100%);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+}
+
+</style>
+<div class="viewport">
+<animation-viewer id="viewer" width="100%" height="100%">
+    <animation-stage id="stage" fps="60" anchor="center center" background="#083582" x="0" y="0" width="2000"
+        height="2000">
+        <div class="world-grid"></div>
+        <div class="probe" id="probe"></div>
+    </animation-stage>
+    <animation-minimap width="140" height="140" metadata="false"></animation-minimap>
+</animation-viewer>
+</div>
+<div class="example-controls">
+<timeline-controls id="timeline-controls" stage="#stage"></timeline-controls>
+</div>
+<script type="module">
+await import(new URL("animation/components/stage.mjs", window.juiceRoot).href);
+await import(new URL("animation/components/viewer.mjs", window.juiceRoot).href);
+await import(new URL("animation/components/minimap.mjs", window.juiceRoot).href);
+await import(new URL("animation/components/timeline-controls.mjs", window.juiceRoot).href);
+
+const stage = document.getElementById("stage");
+const viewer = document.getElementById("viewer");
+const probe = document.getElementById("probe");
+
+/**
+ * Executes initFollowDemo.
+ * @returns {*} Result of initFollowDemo.
+ */
+function initFollowDemo() {
+    if (!stage || !probe || stage._probeFollowBound) return;
+    stage._probeFollowBound = true;
+
+    // User-facing speed knob for probe movement.
+    stage.speed = Number(stage.speed) || 0.6;
+
+    const motion = {
+        phase: 0,
+        worldX: 0,
+        worldY: 0
+    };
+    const followTarget = {
+        position: { x: 0, y: 0, z: 0 }
+    };
+    const body = {
+        animate: true,
+        update(time) {
+            const dt = Math.max(0, Number(time?.delta || 1 / 60));
+            const speed = Number(stage.speed) || 0.6;
+            const width = Math.max(1, Number(stage.width) || 1);
+            const height = Math.max(1, Number(stage.height) || 1);
+
+            motion.phase += dt * speed;
+
+            // Centered figure-8 (Lissajous) around the stage anchor so the
+            // viewer camera can follow the probe while keeping it in frame.
+            const ampX = Math.min(260, Math.max(80, width * 0.12));
+            const ampY = Math.min(180, Math.max(55, height * 0.09));
+            motion.worldX = Math.sin(motion.phase * 1.0) * ampX;
+            motion.worldY = Math.sin(motion.phase * 2.0) * ampY;
+
+            // The probe sits at 50%/50% of the stage world; subtract half its
+            // 56px box so the transform moves its center around the anchor.
+            probe.style.transform = `translate3d(${motion.worldX - 28}px, ${motion.worldY - 28}px, 0px)`;
+            followTarget.position.x = motion.worldX;
+            followTarget.position.y = motion.worldY;
+        }
+    };
+
+    stage.addAnimator(body);
+    stage.exampleProbeBody = body;
+    stage.exampleMotion = motion;
+    viewer.exampleProbeBody = body;
+
+    if (viewer?.timeline?.play) {
+        viewer.timeline.play();
+    }
+    if (viewer?.follow) {
+        viewer.follow(followTarget);
+    }
+}
+
+if (stage?.ready) {
+    initFollowDemo();
+} else if (stage) {
+    stage.addEventListener("ready", initFollowDemo, { once: true });
+}
+
+</script>

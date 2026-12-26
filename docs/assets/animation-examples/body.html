@@ -1,0 +1,140 @@
+<style>
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: transparent;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+    display: flex;
+    flex-direction: column;
+}
+body > animation-stage,
+body > .viewport,
+body > .example-stage {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: auto !important;
+    height: auto !important;
+}
+body > animation-stage {
+    height: auto !important;
+}
+.example-controls {
+    flex: 0 0 auto;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    overflow-x: auto;
+    background: #0e1726;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.example-controls timeline-controls {
+    display: block;
+    flex: 0 0 auto;
+    width: 420px;
+    max-width: none;
+}
+
+.stage {
+    position: relative;
+    width: 100%;
+    min-height: 360px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: radial-gradient(circle at 20% 20%, #2b4d73 0%, #18293e 55%, #0c1624 100%);
+}
+
+.body-box {
+    width: 100%;
+    height: 100%;
+    border-radius: 14px;
+    background: linear-gradient(160deg, #2ad7ff 0%, #1f8dff 45%, #0059d8 100%);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.readout {
+    margin-top: 10px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+}
+
+.item {
+    background: #eff4fb;
+    border-radius: 8px;
+    padding: 6px 8px;
+}
+
+</style>
+<animation-stage id="stage" width="100%" height="100%" background="radial-gradient(circle at 20% 20%, #2b4d73 0%, #18293e 55%, #0c1624 100%)">
+    <animation-component id="body" anchor="center center" width="100%">
+        <div class="body-box"></div>
+    </animation-component>
+</animation-stage>
+<div class="example-controls">
+<timeline-controls id="timeline-controls" stage="#stage"></timeline-controls>
+</div>
+<script type="module">
+/**
+ * @file examples/playground-examples/body/javascript.mjs
+ * @description Animation module.
+ */
+await import(new URL("animation/components/animation-component.mjs", window.juiceRoot).href);
+await import(new URL("animation/components/stage.mjs", window.juiceRoot).href);
+await import(new URL("animation/components/timeline-controls.mjs", window.juiceRoot).href);
+
+const stage = document.getElementById("stage");
+const body = document.getElementById("body");
+
+if (!stage || !body) {
+    console.warn("[playground:body] Missing required DOM nodes for body runtime.");
+} else {
+    body.width = 180;
+    body.height = 110;
+    let bound = false;
+
+    const motionAnimator = {
+        animate: true,
+        update(time) {
+            if (!body.ready) return;
+            const seconds = Number(time?.seconds) || 0;
+            const dims = stage.dimentions || stage.getBoundingClientRect();
+            const width = Number(dims?.width) || 0;
+            const height = Number(dims?.height) || 0;
+            const cx = width * 0.5;
+            const cy = height * 0.5;
+
+            body.position.x = cx + Math.cos(seconds * 1.25) * 120;
+            body.position.y = cy + Math.sin(seconds * 1.75) * 70;
+            body.rotation.x = (seconds * 85) % 360;
+        },
+        render(time) {
+            if (!body.ready) return;
+            body.render(time);
+        }
+    };
+
+    function bindRuntime() {
+        if (bound || typeof stage.addAnimator !== "function") return false;
+        stage.addAnimator(motionAnimator);
+        stage.timeline?.play();
+        bound = true;
+        return true;
+    }
+
+    stage.addEventListener("ready", bindRuntime, { once: true });
+    if (stage.ready) bindRuntime();
+}
+
+</script>

@@ -507,6 +507,69 @@ body > main {
     gap: 0.75rem;
 }
 
+.section-examples {
+    margin-bottom: 2rem;
+}
+
+.section-examples-intro {
+    max-width: 82ch;
+    margin: -0.35rem 0 1rem;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--color-muted);
+}
+
+.animation-example-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+}
+
+.animation-example-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #ecd9cf;
+    border-radius: 10px;
+    background: #FFF;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(240, 90, 40, 0.06);
+}
+
+.animation-example-card .animation-example-head {
+    padding: 0.85rem 1rem;
+    background: #fff4ee;
+    border-bottom: 1px solid #ecd9cf;
+}
+
+.animation-example-card .animation-example-head h3 {
+    margin: 0 0 0.3rem;
+    font-size: 1rem;
+    color: #1f1f22;
+}
+
+.animation-example-card .animation-example-head p {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: #55555c;
+    text-transform: none;
+}
+
+.animation-example-preview {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+}
+
+.animation-example-preview .component-preview-canvas {
+    padding: 0;
+    min-height: 280px;
+}
+
+.animation-example-preview .component-preview-frame {
+    border-radius: 0;
+}
+
 .section-folder {
     border: 1px solid var(--border-color);
     border-radius: 8px;

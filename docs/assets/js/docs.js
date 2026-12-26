@@ -10,6 +10,7 @@ import {
 } from "./class-analysis.js";
 import { SHARED_INPUT_VARIABLES } from "./form-component-meta.js";
 import { highlightSource } from "./source-highlight.js";
+import { getAnimationComponentExample, renderAnimationExamplesGallery } from "./animation-previews.js";
 
 window.juice = juice;
 
@@ -219,6 +220,7 @@ async function renderSection(link, path, tpl) {
         classes,
         folders,
         foldersHtml: renderSectionFolders(folders),
+        examplesHtml: renderAnimationExamplesGallery(section),
         sectionIconHtml: buildSectionIconHtml(section)
     };
     await renderTemplate(tpl, context);
@@ -228,6 +230,7 @@ async function renderSection(link, path, tpl) {
         foldersHtml: renderSidebarFolders(folders)
     });
     dom.sidebar.classList.add("expanded");
+    await mountComponentPreview();
     return context;
 }
 
@@ -346,6 +349,7 @@ html, body { margin: 0; padding: 0; box-sizing: border-box; }
 <script type="module">
 import juice from "${juiceHref}";
 window.juice = juice;
+window.juiceRoot = "${JUICE_ROOT.href}";
 </script>
 </head>
 <body>
@@ -398,7 +402,8 @@ async function mountPreviewPanel(preview) {
             iframe.className = "component-preview-frame";
             const isAbsolute = /^[a-z][a-z0-9+.-]*:/i.test(previewUrl) || previewUrl.startsWith("//");
             const targetUrl = isAbsolute ? previewUrl : new URL(previewUrl, JUICE_ROOT).href;
-            if (isAbsolute) {
+            const wrapFragment = preview.dataset.previewWrap === "true" || !isAbsolute;
+            if (!wrapFragment) {
                 iframe.src = targetUrl;
             } else {
                 const response = await fetch(targetUrl);
@@ -629,11 +634,21 @@ async function renderClassPage(dataset) {
         source
     });
     if (context.kindLabel === "Component") {
-        const hasExplicitPreview = context.componentPanels.some((panel) => panel.previewUrl);
-        if (!hasExplicitPreview) {
-            const filePreviewUrl = await findConventionalPreview(entry.file);
-            if (filePreviewUrl) {
-                for (const panel of context.componentPanels) panel.previewUrl = filePreviewUrl;
+        const animationExample = getAnimationComponentExample(entry.file);
+        if (animationExample) {
+            for (const panel of context.componentPanels) {
+                panel.previewUrl = animationExample.url;
+                panel.previewHeight = String(animationExample.height);
+                panel.previewMarkup = animationExample.markup;
+                panel.previewWrap = "true";
+            }
+        } else {
+            const hasExplicitPreview = context.componentPanels.some((panel) => panel.previewUrl);
+            if (!hasExplicitPreview) {
+                const filePreviewUrl = await findConventionalPreview(entry.file);
+                if (filePreviewUrl) {
+                    for (const panel of context.componentPanels) panel.previewUrl = filePreviewUrl;
+                }
             }
         }
     }

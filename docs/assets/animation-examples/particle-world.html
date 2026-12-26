@@ -1,0 +1,114 @@
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: transparent;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+    display: flex;
+    flex-direction: column;
+}
+.viewport {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 45%, #172c4d 0%, #081120 70%, #040912 100%);
+}
+particle-world {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+.example-controls {
+    flex: 0 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    background: #0e1726;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.example-controls button {
+    border: 1px solid #49658f;
+    border-radius: 6px;
+    background: #172a45;
+    color: #e6f1ff;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.example-controls button:hover {
+    background: #223d63;
+}
+.example-controls .hint {
+    color: #9db4d4;
+    font-size: 12px;
+}
+</style>
+<div class="viewport">
+    <particle-world id="world" renderer="webgl" particles="1200" particle-color="#8fd3ff" particle-size="3"
+        particle-shape="circle" orbit drift="0.15" orbit-speed="1.5" orbit-pull="0.8" target-z="-4"></particle-world>
+</div>
+<div class="example-controls">
+    <button id="toggle-orbit" type="button">Orbit: on</button>
+    <button id="toggle-repel" type="button">Repel: off</button>
+    <button id="random-target" type="button">Random target</button>
+    <span class="hint">Move the pointer to aim the target.</span>
+</div>
+<script type="module">
+await import(new URL("animation/components/particle-world.mjs", window.juiceRoot).href);
+
+const world = document.getElementById("world");
+const viewport = document.querySelector(".viewport");
+const orbitButton = document.getElementById("toggle-orbit");
+const repelButton = document.getElementById("toggle-repel");
+const randomButton = document.getElementById("random-target");
+
+let orbitEnabled = true;
+let repelEnabled = false;
+
+function syncButtons() {
+    world.toggleAttribute("orbit", orbitEnabled);
+    world.toggleAttribute("repel", repelEnabled);
+    orbitButton.textContent = `Orbit: ${orbitEnabled ? "on" : "off"}`;
+    repelButton.textContent = `Repel: ${repelEnabled ? "on" : "off"}`;
+}
+
+orbitButton.addEventListener("click", () => {
+    orbitEnabled = !orbitEnabled;
+    if (orbitEnabled) repelEnabled = false;
+    syncButtons();
+});
+
+repelButton.addEventListener("click", () => {
+    repelEnabled = !repelEnabled;
+    if (repelEnabled) orbitEnabled = false;
+    syncButtons();
+});
+
+randomButton.addEventListener("click", () => {
+    const x = (Math.random() - 0.5) * 4;
+    const y = (Math.random() - 0.5) * 3;
+    world.setTarget?.(x, y, -4, 0.4);
+});
+
+viewport.addEventListener("pointermove", (event) => {
+    const rect = viewport.getBoundingClientRect();
+    const x = ((event.clientX - rect.left) / rect.width - 0.5) * 4;
+    const y = -((event.clientY - rect.top) / rect.height - 0.5) * 4;
+    world.setTarget?.(x, y, -4, 0.4);
+});
+
+syncButtons();
+</script>
