@@ -1,7 +1,8 @@
 /**
  * Finds the Juice repository used by the docs.
- * It checks juice.config.mjs, the saved location, sibling directories of juice-docs,
- * then the vendor submodule, and saves the chosen directory in localStorage.
+ * It checks juice.config.mjs, the saved location, then relative locations around
+ * the docs folder (its parents, and common folder names inside them or inside
+ * the docs folder), and saves the chosen location in localStorage.
  * @module docs/juice-root
  */
 
@@ -9,8 +10,8 @@ import config from "../../../juice.config.mjs";
 
 const PROJECT_ROOT = new URL("../../../", import.meta.url);
 const STORAGE_KEY = "juice-docs:juice-root";
-const SIBLING_CANDIDATES = ["../../", "../juice/", "../js-juice/"];
-const VENDOR_CANDIDATE = "vendor/juice/";
+const MAX_ANCESTOR_LEVELS = 4;
+const JUICE_FOLDER_NAMES = ["vendor/juice/", "juice/", "js-juice/"];
 
 export const JUICE_ERROR = "Juice repo not found. Please set the Juice repo path in juice.config.mjs.";
 
@@ -47,19 +48,36 @@ async function isJuiceRoot(url) {
     }
 }
 
+function buildCandidateList(configured, stored) {
+    const candidates = [];
+    const seen = new Set();
+    const add = (candidate) => {
+        const value = normalizeCandidate(candidate);
+        if (!value) return;
+        const url = new URL(value, PROJECT_ROOT);
+        if (seen.has(url.href)) return;
+        seen.add(url.href);
+        candidates.push({ candidate: value, url });
+    };
+
+    add(configured);
+    add(stored);
+
+    for (let level = 0; level <= MAX_ANCESTOR_LEVELS; level += 1) {
+        const prefix = "../".repeat(level);
+        if (level > 0) add(prefix);
+        for (const folder of JUICE_FOLDER_NAMES) add(prefix + folder);
+    }
+
+    return candidates;
+}
+
 async function resolveJuiceRoot() {
     const configured = normalizeCandidate(config?.juiceRoot);
     const stored = readStoredRoot();
-    const candidates = [];
-    if (configured) candidates.push(configured);
-    if (stored && !candidates.includes(stored)) candidates.push(stored);
-    for (const candidate of SIBLING_CANDIDATES) {
-        if (!candidates.includes(candidate)) candidates.push(candidate);
-    }
-    if (!candidates.includes(VENDOR_CANDIDATE)) candidates.push(VENDOR_CANDIDATE);
+    const candidates = buildCandidateList(configured, stored);
 
-    for (const candidate of candidates) {
-        const url = new URL(candidate, PROJECT_ROOT);
+    for (const { candidate, url } of candidates) {
         if (await isJuiceRoot(url)) {
             if (candidate !== stored) storeRoot(candidate);
             return url;
