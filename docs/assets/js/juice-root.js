@@ -9,7 +9,7 @@ import config from "../../../juice.config.mjs";
 
 const PROJECT_ROOT = new URL("../../../", import.meta.url);
 const STORAGE_KEY = "juice-docs:juice-root";
-const SIBLING_CANDIDATES = ["../juice/", "../js-juice/"];
+const SIBLING_CANDIDATES = ["../", "../juice/", "../js-juice/"];
 const VENDOR_CANDIDATE = "vendor/juice/";
 
 export const JUICE_ERROR = "Juice repo not found. Please set the Juice repo path in juice.config.mjs.";
@@ -70,6 +70,4 @@ async function resolveJuiceRoot() {
 }
 
 export const JUICE_ROOT = await resolveJuiceRoot();
-export const juice = JUICE_ROOT
-    ? (await import(new URL("juice.js", JUICE_ROOT).href)).default
-    : null;
+export const juice = JUICE_ROOT ? (await import(new URL("juice.js", JUICE_ROOT).href)).default : null;
