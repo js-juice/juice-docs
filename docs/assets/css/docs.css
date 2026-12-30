@@ -1678,3 +1678,189 @@ body > main {
     background: var(--card-background);
     color: #44444a;
 }
+
+/* Landing page layout: jump list, section cards, tidier spacing */
+#content > main {
+    padding: 1.5rem 2rem 2.5rem;
+}
+
+.docs-toc {
+    max-width: 88ch;
+    margin: 0 0 1.5rem;
+    padding: 1rem 1.15rem;
+    background: var(--card-background);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+}
+
+.docs-toc-title {
+    display: block;
+    margin-bottom: 0.6rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+}
+
+.docs-toc-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.docs-toc-links a {
+    display: inline-block;
+    padding: 0.25rem 0.65rem;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    background: var(--background-color);
+    color: var(--color-text);
+    font-size: 0.82rem;
+    text-decoration: none;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.docs-toc-links a:hover {
+    background: var(--color-orange);
+    border-color: var(--color-orange);
+    color: #fff;
+}
+
+.docs-prose {
+    margin-bottom: 0.85rem;
+    max-width: 88ch;
+}
+
+.docs-prose h2 {
+    margin: 1.5rem 0 0.6rem;
+}
+
+.docs-code {
+    margin-bottom: 1rem;
+    max-width: 88ch;
+}
+
+.docs-section {
+    max-width: 88ch;
+    margin: 0 0 1.25rem;
+    padding: 1.2rem 1.4rem;
+    background: var(--card-background);
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--color-orange);
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+}
+
+.docs-section-head {
+    margin-bottom: 0.6rem;
+}
+
+.docs-section-head h3 {
+    margin: 0 0 0.3rem;
+    font-size: 1.15rem;
+}
+
+.docs-section-head h3 code {
+    padding: 0.15rem 0.45rem;
+    border-radius: 5px;
+    background: var(--code-background);
+    font-family: var(--mono-font);
+    color: #1f1f22;
+}
+
+.docs-section-head p {
+    margin: 0;
+    color: #44444a;
+    line-height: 1.55;
+}
+
+.docs-section-body ul {
+    margin: 0.5rem 0 0.65rem;
+    padding-left: 1.2rem;
+    line-height: 1.55;
+}
+
+.docs-section-body li {
+    margin: 0.25rem 0;
+}
+
+.docs-section-body p {
+    margin: 0.5rem 0;
+    line-height: 1.55;
+}
+
+.docs-section-body code,
+.docs-section-docs code {
+    padding: 0.08rem 0.32rem;
+    border-radius: 4px;
+    background: var(--code-background);
+    font-family: var(--mono-font);
+    font-size: 0.86em;
+}
+
+.docs-section-docs {
+    margin: 0.6rem 0 0 !important;
+    font-size: 0.9rem;
+    color: var(--color-muted);
+}
+
+.docs-key-files {
+    margin-top: 0.85rem;
+    padding-top: 0.8rem;
+    border-top: 1px dashed var(--border-color);
+}
+
+.docs-key-files-label {
+    display: block;
+    margin-bottom: 0.45rem;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+}
+
+.docs-key-files-grid,
+.docs-file-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 0.4rem;
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+}
+
+.docs-key-files-grid {
+    margin: 0;
+}
+
+.docs-key-files-grid code,
+.docs-file-list code {
+    display: block;
+    padding: 0.3rem 0.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background: var(--background-color);
+    font-family: var(--mono-font);
+    font-size: 0.76rem;
+    color: #44444a;
+    overflow-wrap: anywhere;
+}
+
+.docs-file-list {
+    max-width: 88ch;
+}
+
+@media (max-width: 720px) {
+    #content > main {
+        padding: 1.25rem;
+    }
+    .docs-section {
+        padding: 1rem;
+    }
+    .docs-key-files-grid,
+    .docs-file-list {
+        grid-template-columns: 1fr;
+    }
+}

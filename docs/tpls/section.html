@@ -1,0 +1,13 @@
+<section class="docs-section" id="{{id}}">
+    <header class="docs-section-head">
+        <h3><code>{{name}}</code></h3>
+        <p>{{summary}}</p>
+    </header>
+    <div class="docs-section-body">{{body}}</div>
+    <div class="docs-key-files">
+        <span class="docs-key-files-label">Key files</span>
+        <div class="docs-key-files-grid">
+{each files as file{<code>{{file}}</code>}}
+        </div>
+    </div>
+</section>
