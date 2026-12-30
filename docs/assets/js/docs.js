@@ -35,6 +35,37 @@ const juiceManifest = await juice.manifest();
 
 console.log(juiceManifest);
 
+const SEARCH_DATALIST_ID = "search-suggestions";
+
+function populateSearchDatalist(manifest) {
+    const input = document.getElementById("search-input");
+    if (!input) return;
+    let list = document.getElementById(SEARCH_DATALIST_ID);
+    if (!list) {
+        list = document.createElement("datalist");
+        list.id = SEARCH_DATALIST_ID;
+        document.body.appendChild(list);
+    }
+    const flat = manifest && manifest.flat ? manifest.flat : manifest || {};
+    const folders = Array.isArray(flat.folders) ? flat.folders : [];
+    const files = Array.isArray(flat.files) ? flat.files : [];
+    const seen = new Set();
+    const fragment = document.createDocumentFragment();
+    const addOption = (value) => {
+        if (typeof value !== "string" || !value || seen.has(value)) return;
+        seen.add(value);
+        const option = document.createElement("option");
+        option.value = value;
+        fragment.appendChild(option);
+    };
+    for (const folder of folders) addOption(folder.replace(/\/+$/, "") + "/");
+    for (const file of files) addOption(file);
+    list.replaceChildren(fragment);
+    input.setAttribute("list", SEARCH_DATALIST_ID);
+}
+
+populateSearchDatalist(juiceManifest);
+
 function isJSONFile(filepath) {
     return filepath.endsWith(".json");
 }
