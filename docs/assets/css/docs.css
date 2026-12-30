@@ -1864,3 +1864,65 @@ body > main {
         grid-template-columns: 1fr;
     }
 }
+
+/* Default sidebar: getting started, sections, and readme files */
+.sidebar-default {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.sidebar-default h2 {
+    margin-top: 0.75rem;
+}
+
+.sidebar-default h2:first-child {
+    margin-top: 0.25rem;
+}
+
+.sidebar-default-list,
+.sidebar-readme-list {
+    margin: 0 0 0.75rem;
+    padding: 0;
+    list-style: none;
+}
+
+.sidebar-default-list li,
+.sidebar-readme-list li {
+    margin: 0;
+}
+
+.sidebar-default-link {
+    display: block;
+    padding: 0.4rem 0.5rem;
+    border-radius: 6px;
+    color: #FFF;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.12s ease;
+}
+
+.sidebar-default-link:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.sidebar-readme-link {
+    display: block;
+    width: 100%;
+    padding: 0.3rem 0.5rem;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.78);
+    font: inherit;
+    font-size: 0.75rem;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.sidebar-readme-link:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #FFF;
+}

@@ -1,6 +1,6 @@
 import { JUICE_ROOT, juice } from "./juice-root.js";
 import { renderContent, renderSidebar, renderSidebarTemplate, renderTemplate, renderSourceTemplate, getContent } from "./render.js";
-import { getSectionClasses, getSectionFolders, normalizeSection } from "./section-manifest.js";
+import { getManifestFiles, getSectionClasses, getSectionFolders, normalizeSection } from "./section-manifest.js";
 import {
     analyzeSource,
     buildClassPageContext,
@@ -265,6 +265,46 @@ async function renderSection(link, path, tpl) {
     return context;
 }
 
+
+const DEFAULT_SECTION_LINKS = [
+    { label: "Core", file: "core.json" },
+    { label: "Animation", file: "animation.json" },
+    { label: "Data", file: "data.json" },
+    { label: "Forms", file: "forms.json" },
+    { label: "Styles", file: "styles.json" },
+    { label: "UI", file: "ui.json" }
+];
+
+function getReadmeFiles() {
+    return getManifestFiles(juiceManifest)
+        .filter((file) => {
+            if (typeof file !== "string" || !/readme\.md$/i.test(file)) return false;
+            const lower = file.toLowerCase();
+            if (lower.includes("/examples/") || lower.includes("/externs/") || lower.includes("playground")) return false;
+            return true;
+        })
+        .sort((a, b) => a.localeCompare(b));
+}
+
+async function renderDefaultSidebar() {
+    await renderSidebarTemplate("default-sidebar", {
+        sections: DEFAULT_SECTION_LINKS,
+        readmes: getReadmeFiles()
+    });
+    dom.sidebar.classList.add("expanded");
+}
+
+async function openReadmeSource(file) {
+    try {
+        const response = await fetch(new URL(file, JUICE_ROOT));
+        if (!response.ok) throw new Error(`Could not load ${file} (${response.status})`);
+        const source = await response.text();
+        await showSourcePanel(file, source);
+    } catch (error) {
+        console.error(error);
+    }
+}
+
 async function loadTplLink(event, link, { updateHash = true } = {}) {
     event.preventDefault();
     console.log(link);
@@ -295,10 +335,13 @@ async function loadTplLink(event, link, { updateHash = true } = {}) {
         if (updateHash) setRouteHash(`#${section}`);
     } else {
         await renderContent(path, tpl);
-        if (path === "index.json") {
+        if (path === "index.json" || path === "getting-started.json") {
             hideSourcePanel();
             for (const item of dom.headerNavLinks || []) item.parentNode.classList.remove("active");
             dom.activeLink = null;
+            await renderDefaultSidebar();
+        }
+        if (path === "index.json") {
             window.scrollTo(0, 0);
             if (updateHash) setRouteHash("");
         }
@@ -811,6 +854,18 @@ async function applyHashRoute() {
 }
 
 dom.sidebar.addEventListener("click", async (event) => {
+    const defaultLink = event.target.closest(".sidebar-default-link");
+    if (defaultLink) {
+        event.preventDefault();
+        await loadTplLink(event, defaultLink);
+        return;
+    }
+    const readmeLink = event.target.closest(".sidebar-readme-link");
+    if (readmeLink) {
+        event.preventDefault();
+        await openReadmeSource(readmeLink.dataset.file);
+        return;
+    }
     const trigger = event.target.closest(".class-link");
     if (!trigger) return;
     event.preventDefault();

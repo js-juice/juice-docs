@@ -1,0 +1,12 @@
+<div class="sidebar-menu sidebar-default">
+    <h2>Getting Started</h2>
+    <a class="sidebar-default-link" href="getting-started.json" data-tpl="content">Getting Started</a>
+    <h2>Repository Sections</h2>
+    <ul class="sidebar-default-list">
+{each sections as section{<li><a class="sidebar-default-link" href="{{section.file}}" data-tpl="juice-section">{{section.label}}</a></li>}}
+    </ul>
+    <h2>Readme Files</h2>
+    <ul class="sidebar-readme-list">
+{each readmes as file{<li><button type="button" class="sidebar-readme-link" data-file="{{file}}">{{file}}</button></li>}}
+    </ul>
+</div>

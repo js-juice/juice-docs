@@ -1,0 +1,45 @@
+{
+    "title": "Getting Started",
+    "description": "Install JS Juice, import it, and change the shared config.",
+    "tpl": "content",
+    "blocks": [
+        {
+            "tpl": "prose",
+            "html": "<p>JS Juice is an ES module monorepo for the Juice JavaScript framework. It contains the core runtime, shared configuration, data utilities, form web components, UI components, animation systems, and brand assets.</p>"
+        },
+        {
+            "tpl": "prose",
+            "html": "<h2>Requirements</h2><ul><li>Node.js with ES module support</li><li>npm</li><li>Sass is installed through the root dev dependencies for brand/style builds</li></ul>"
+        },
+        {
+            "tpl": "code",
+            "title": "Install root dependencies",
+            "language": "bash",
+            "code": "npm install"
+        },
+        {
+            "tpl": "prose",
+            "html": "<h2>Basic import</h2><p>Import the root framework entry point. Importing it creates the shared <code>juice</code> instance.</p>"
+        },
+        {
+            "tpl": "code",
+            "title": "Basic import",
+            "language": "js",
+            "code": "import juice from \"./juice.js\";\n\nconst file = juice.currentFile(import.meta);"
+        },
+        {
+            "tpl": "prose",
+            "html": "<h2>Change the shared configuration</h2><p>Merge options into <code>juice.config</code>:</p>"
+        },
+        {
+            "tpl": "code",
+            "title": "Change the shared config",
+            "language": "js",
+            "code": "import juice from \"./juice.js\";\n\njuice.config.merge({\n    forms: {\n        layout: {\n            maxColumns: 2\n        }\n    }\n});"
+        },
+        {
+            "tpl": "prose",
+            "html": "<h2>Documentation</h2><p>Load or refresh this documentation with <code>npm run docs:load</code>. Then serve the Juice repository root and open the docs page.</p>"
+        }
+    ]
+}
