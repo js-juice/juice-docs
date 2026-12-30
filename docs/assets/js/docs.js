@@ -454,6 +454,135 @@ function previewCustomTags(markup, rootTag = "") {
     return Array.from(tags);
 }
 
+function getPreviewCanvasBaseHeight(canvas) {
+    if (!canvas) return 0;
+    const inline = parseFloat(canvas.style.height);
+    if (Number.isFinite(inline) && inline > 0) return inline;
+    const css = parseFloat(getComputedStyle(canvas).height);
+    if (Number.isFinite(css) && css > 0) return css;
+    return canvas.getBoundingClientRect().height || 0;
+}
+
+function setPreviewCanvasHeight(canvas, baseHeight, contentHeight) {
+    if (!canvas) return;
+    const next = Math.max(baseHeight, Math.ceil(contentHeight));
+    const value = next + "px";
+    if (canvas.style.height !== value) canvas.style.height = value;
+}
+
+function measurePreviewContentHeight(canvas, mount) {
+    const style = getComputedStyle(canvas);
+    const padTop = parseFloat(style.paddingTop) || 0;
+    const padBottom = parseFloat(style.paddingBottom) || 0;
+    let minTop = Infinity;
+    let maxBottom = -Infinity;
+    let count = 0;
+    const include = (element) => {
+        if (!(element instanceof Element)) return;
+        const elementStyle = getComputedStyle(element);
+        if (elementStyle.display === "none" || elementStyle.visibility === "hidden" || elementStyle.position === "fixed") return;
+        const rect = element.getBoundingClientRect();
+        if (rect.width <= 0 && rect.height <= 0) return;
+        minTop = Math.min(minTop, rect.top);
+        maxBottom = Math.max(maxBottom, rect.bottom);
+        count += 1;
+    };
+    const walk = (root) => {
+        for (const element of root.children) {
+            include(element);
+            if (element.shadowRoot) walk(element.shadowRoot);
+            walk(element);
+        }
+    };
+    walk(mount);
+    if (!count) return 0;
+    return (maxBottom - minTop) + padTop + padBottom;
+}
+
+function observePreviewContentSize(canvas, mount, baseHeight) {
+    if (!canvas || !mount) return;
+    let raf = 0;
+    const observedRoots = new WeakSet();
+    const roots = [];
+    const observers = [];
+    const scan = (root) => {
+        const elements = [];
+        if (root instanceof Element) elements.push(root);
+        if (root.querySelectorAll) elements.push(...root.querySelectorAll("*"));
+        for (const element of elements) {
+            if (element.shadowRoot) observeRoot(element.shadowRoot);
+        }
+    };
+    const run = () => {
+        raf = 0;
+        for (const root of roots) scan(root);
+        setPreviewCanvasHeight(canvas, baseHeight, measurePreviewContentHeight(canvas, mount));
+    };
+    const schedule = () => {
+        if (raf) return;
+        raf = requestAnimationFrame(run);
+    };
+    const observeRoot = (root) => {
+        if (!root || observedRoots.has(root)) return;
+        observedRoots.add(root);
+        roots.push(root);
+        const observer = new MutationObserver(schedule);
+        observer.observe(root, { childList: true, subtree: true, attributes: true, characterData: true });
+        observers.push(observer);
+        scan(root);
+    };
+    observeRoot(mount);
+    setPreviewCanvasHeight(canvas, baseHeight, measurePreviewContentHeight(canvas, mount));
+}
+
+function observePreviewFrameSize(canvas, iframe, baseHeight) {
+    if (!canvas || !iframe) return;
+    let raf = 0;
+    let observer = null;
+    const measure = () => {
+        raf = 0;
+        try {
+            const doc = iframe.contentDocument;
+            if (!doc || !doc.documentElement) return;
+            const body = doc.body;
+            const contentHeight = Math.max(
+                doc.documentElement.scrollHeight || 0,
+                doc.documentElement.offsetHeight || 0,
+                body ? body.scrollHeight || 0 : 0,
+                body ? body.offsetHeight || 0 : 0
+            );
+            if (!contentHeight) return;
+            const style = getComputedStyle(canvas);
+            const padding = (parseFloat(style.paddingTop) || 0) + (parseFloat(style.paddingBottom) || 0);
+            setPreviewCanvasHeight(canvas, baseHeight, contentHeight + padding);
+        } catch (err) {
+            // Cross-origin iframe content cannot be measured.
+        }
+    };
+    const schedule = () => {
+        if (raf) return;
+        raf = requestAnimationFrame(measure);
+    };
+    const attach = () => {
+        measure();
+        try {
+            const doc = iframe.contentDocument;
+            if (!doc || !doc.documentElement) return;
+            if (observer) observer.disconnect();
+            observer = new MutationObserver(schedule);
+            observer.observe(doc.documentElement, { childList: true, subtree: true, attributes: true, characterData: true });
+        } catch (err) {
+            // Cross-origin iframe content cannot be observed.
+        }
+    };
+    iframe.addEventListener("load", () => {
+        attach();
+        schedule();
+    });
+    attach();
+    schedule();
+}
+
 async function mountPreviewPanel(preview) {
     const mount = preview.querySelector(".component-preview-mount");
     const status = preview.querySelector(".component-preview-status");
@@ -500,6 +629,7 @@ async function mountPreviewPanel(preview) {
             iframe.title = tag ? `Live preview of ${tag}` : "Live preview";
             iframe.loading = "lazy";
             mount.appendChild(iframe);
+            observePreviewFrameSize(canvas, iframe, getPreviewCanvasBaseHeight(canvas));
             preview.classList.add("ready");
             if (status) status.textContent = "";
         } catch (err) {
@@ -547,6 +677,7 @@ async function mountPreviewPanel(preview) {
                 mount.appendChild(element);
             }
         }
+        observePreviewContentSize(canvas, mount, getPreviewCanvasBaseHeight(canvas));
         preview.classList.add("ready");
         if (status) status.textContent = "";
     } catch (err) {
