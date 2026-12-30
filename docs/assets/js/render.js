@@ -56,8 +56,7 @@ export async function renderContent(jsonPath, tpl = "content.html") {
         for (const block of context.blocks) {
             rendered.push(await renderBlock(block));
         }
-        context.content = rendered.join("
-");
+        context.content = rendered.join("");
     }
     console.log(context, tpl);
     return renderTemplate(tpl, context);
