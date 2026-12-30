@@ -747,19 +747,46 @@ async function openClass(dataset, { updateHash = true } = {}) {
     }
 }
 
+let hasAppliedRoute = false;
+
+async function hasSectionContent(section) {
+    try {
+        const response = await fetch(new URL(CONTENT_DIR + "/" + section + ".json", location.href));
+        return response.ok;
+    } catch (error) {
+        return false;
+    }
+}
+
 async function applyHashRoute() {
     const rawHash = location.hash || "";
     if (rawHash === lastAppliedHash) return;
+    const anchorId = rawHash ? safeDecode(rawHash.replace(/^#/, "").split("?")[0]) : "";
+    // Plain in-page links (no tpl-link class) keep their normal anchor behavior.
+    if (hasAppliedRoute && anchorId && document.getElementById(anchorId)) {
+        lastAppliedHash = rawHash;
+        return;
+    }
     lastAppliedHash = rawHash;
     if (!rawHash) {
         await loadTplLink(new Event("load"), "index.json", { updateHash: false });
+        hasAppliedRoute = true;
         return;
     }
     const route = parseRouteHash(rawHash);
     if (!route) {
         await loadTplLink(new Event("load"), "index.json", { updateHash: false });
+        hasAppliedRoute = true;
         return;
     }
+    if (route.type === "section" && !(await hasSectionContent(route.section))) {
+        await loadTplLink(new Event("load"), "index.json", { updateHash: false });
+        hasAppliedRoute = true;
+        const target = anchorId ? document.getElementById(anchorId) : null;
+        if (target) target.scrollIntoView();
+        return;
+    }
+    hasAppliedRoute = true;
     if (route.type === "section") {
         await renderSection(null, `${route.section}.json`, "juice-section");
         activateHeaderLinkByName(route.section);

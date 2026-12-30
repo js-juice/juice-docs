@@ -11,6 +11,63 @@
             "html": "<h2 id=\"sections\">Repository Sections</h2>"
         },
         {
+            "tpl": "toc",
+            "items": [
+                {
+                    "id": "core",
+                    "label": "core/"
+                },
+                {
+                    "id": "data",
+                    "label": "data/"
+                },
+                {
+                    "id": "forms",
+                    "label": "forms/"
+                },
+                {
+                    "id": "ui",
+                    "label": "ui/"
+                },
+                {
+                    "id": "animation",
+                    "label": "animation/"
+                },
+                {
+                    "id": "brand",
+                    "label": "brand/"
+                },
+                {
+                    "id": "styles",
+                    "label": "styles/"
+                },
+                {
+                    "id": "squeeze",
+                    "label": "Squeeze"
+                },
+                {
+                    "id": "entry-points",
+                    "label": "Root Entry Points"
+                },
+                {
+                    "id": "requirements",
+                    "label": "Requirements"
+                },
+                {
+                    "id": "root-scripts",
+                    "label": "Root Scripts"
+                },
+                {
+                    "id": "testing",
+                    "label": "Testing"
+                },
+                {
+                    "id": "development-notes",
+                    "label": "Development Notes"
+                }
+            ]
+        },
+        {
             "tpl": "section",
             "id": "core",
             "name": "core/",
