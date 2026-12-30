@@ -64,14 +64,6 @@
                 {
                     "id": "development-notes",
                     "label": "Development Notes"
-                },
-                {
-                    "id": "module-readmes",
-                    "label": "Module Readmes"
-                },
-                {
-                    "id": "root-key-files",
-                    "label": "Root Key Files"
                 }
             ]
         },
@@ -80,34 +72,14 @@
             "id": "core",
             "name": "core/",
             "summary": "Core framework modules shared across the repo.",
-            "body": "<ul><li>Runtime utilities under <code>core/Util/</code></li><li>Events under <code>core/Event/</code></li><li>DOM and observation helpers under <code>core/Dom/</code></li><li>Virtual DOM modules under <code>core/VirtualDom/</code></li><li>HTML parsing/relinking under <code>core/HTML/</code></li><li>Templates under <code>core/template/</code></li><li>Style parsing/SASS/CSS helpers under <code>core/Style/</code></li><li>Stream, file, asset, crypto, portal, client, proxy, queue, and storage helpers</li><li>Legacy and shared component/form/animation/graphics modules that newer packages can migrate away from over time</li></ul><p class=\"docs-section-docs\">Module docs: <code>core/README.md</code></p>",
-            "files": [
-                "core/README.md",
-                "core/Template/Template.mjs",
-                "core/Util/",
-                "core/Dom/",
-                "core/Event/",
-                "core/VirtualDom/",
-                "core/HTML/",
-                "core/template/",
-                "core/Style/"
-            ]
+            "body": "<ul><li>Runtime utilities under <code>core/Util/</code></li><li>Events under <code>core/Event/</code></li><li>DOM and observation helpers under <code>core/Dom/</code></li><li>Virtual DOM modules under <code>core/VirtualDom/</code></li><li>HTML parsing/relinking under <code>core/HTML/</code></li><li>Templates under <code>core/template/</code></li><li>Style parsing/SASS/CSS helpers under <code>core/Style/</code></li><li>Stream, file, asset, crypto, portal, client, proxy, queue, and storage helpers</li><li>Legacy and shared component/form/animation/graphics modules that newer packages can migrate away from over time</li></ul><p class=\"docs-section-docs\">Module docs: <code>core/README.md</code></p>"
         },
         {
             "tpl": "section",
             "id": "data",
             "name": "data/",
             "summary": "Data management modules for database access, models, validation, and formatting.",
-            "body": "<ul><li><code>data/db/</code>: database abstraction, SQL builder, conditions, async/message-channel connections, and SQLite support</li><li><code>data/db/SQLite/</code>: SQLite database, boot, constants, migrations, migration history, worker, worker client, and remote database support</li><li><code>data/models/</code>: model, collection, model SQL builder, and model scaffolding helper</li><li><code>data/validate/</code>: UI-agnostic validation engine, rules, parser, presets, messages, error model, and events</li><li><code>data/format/</code>: string utilities, format presets, and format pipelines</li><li><code>data/examples/</code>: database, model, formatting, and validation examples</li></ul><p class=\"docs-section-docs\">Module docs: <code>data/README.md</code>, <code>data/validate/README.md</code>, <code>data/format/README.md</code></p>",
-            "files": [
-                "data/README.md",
-                "data/db/",
-                "data/db/SQLite/",
-                "data/models/",
-                "data/validate/",
-                "data/format/",
-                "data/examples/"
-            ]
+            "body": "<ul><li><code>data/db/</code>: database abstraction, SQL builder, conditions, async/message-channel connections, and SQLite support</li><li><code>data/db/SQLite/</code>: SQLite database, boot, constants, migrations, migration history, worker, worker client, and remote database support</li><li><code>data/models/</code>: model, collection, model SQL builder, and model scaffolding helper</li><li><code>data/validate/</code>: UI-agnostic validation engine, rules, parser, presets, messages, error model, and events</li><li><code>data/format/</code>: string utilities, format presets, and format pipelines</li><li><code>data/examples/</code>: database, model, formatting, and validation examples</li></ul><p class=\"docs-section-docs\">Module docs: <code>data/README.md</code>, <code>data/validate/README.md</code>, <code>data/format/README.md</code></p>"
         },
         {
             "tpl": "code",
@@ -120,89 +92,35 @@
             "id": "forms",
             "name": "forms/",
             "summary": "Web-component form system and native form enhancement layer.",
-            "body": "<ul><li><code>forms/juice-forms.mjs</code>: browser bootstrap that registers form/input components, creates <code>window.JUICE_FORMS</code>, initializes forms on DOM ready, and exposes <code>JUICE_FORMS.refresh()</code></li><li><code>forms/components/</code>: custom form elements such as <code>juice-form</code>, <code>input-text</code>, <code>input-number</code>, <code>input-select</code>, <code>input-checkbox</code>, <code>input-radio</code>, <code>input-textarea</code>, <code>input-button</code>, <code>input-buttonbar</code>, <code>input-fieldset</code>, <code>input-direction</code>, <code>input-dial</code>, <code>input-vector</code>, <code>input-status</code>, <code>option-group</code>, and <code>form-info</code></li><li><code>forms/components/validation/</code>: form/input validation controller and error tag renderer backed by <code>data/validate</code></li><li><code>forms/native/</code>: native <code>&lt;form&gt;</code> binders and enhancement utilities</li><li><code>forms/forms/</code>: form runtime and history modules</li><li><code>forms/compat/</code>: compatibility exports for older form consumers</li><li><code>forms/presets/</code>: layout, formatting, and validation presets</li><li><code>forms/index.html</code>, <code>forms/examples/</code>, and <code>forms/test.html</code>: browser demos and examples</li></ul><p>Serve the repo root with a static server and open <code>forms/index.html</code> to run the main forms demo.</p><p class=\"docs-section-docs\">Module docs: <code>forms/README.md</code>, <code>forms/components/validation/README.md</code></p>",
-            "files": [
-                "forms/README.md",
-                "forms/juice-forms.mjs",
-                "forms/components/",
-                "forms/components/validation/",
-                "forms/native/",
-                "forms/forms/",
-                "forms/compat/",
-                "forms/presets/",
-                "forms/index.html",
-                "forms/examples/",
-                "forms/test.html"
-            ]
+            "body": "<ul><li><code>forms/juice-forms.mjs</code>: browser bootstrap that registers form/input components, creates <code>window.JUICE_FORMS</code>, initializes forms on DOM ready, and exposes <code>JUICE_FORMS.refresh()</code></li><li><code>forms/components/</code>: custom form elements such as <code>juice-form</code>, <code>input-text</code>, <code>input-number</code>, <code>input-select</code>, <code>input-checkbox</code>, <code>input-radio</code>, <code>input-textarea</code>, <code>input-button</code>, <code>input-buttonbar</code>, <code>input-fieldset</code>, <code>input-direction</code>, <code>input-dial</code>, <code>input-vector</code>, <code>input-status</code>, <code>option-group</code>, and <code>form-info</code></li><li><code>forms/components/validation/</code>: form/input validation controller and error tag renderer backed by <code>data/validate</code></li><li><code>forms/native/</code>: native <code>&lt;form&gt;</code> binders and enhancement utilities</li><li><code>forms/forms/</code>: form runtime and history modules</li><li><code>forms/compat/</code>: compatibility exports for older form consumers</li><li><code>forms/presets/</code>: layout, formatting, and validation presets</li><li><code>forms/index.html</code>, <code>forms/examples/</code>, and <code>forms/test.html</code>: browser demos and examples</li></ul><p>Serve the repo root with a static server and open <code>forms/index.html</code> to run the main forms demo.</p><p class=\"docs-section-docs\">Module docs: <code>forms/README.md</code>, <code>forms/components/validation/README.md</code></p>"
         },
         {
             "tpl": "section",
             "id": "ui",
             "name": "ui/",
             "summary": "Standalone UI component package extracted from older core components.",
-            "body": "<ul><li><code>ui/index.mjs</code>: package export root</li><li><code>ui/component.mjs</code>: primary component base class</li><li><code>ui/components/scroll.mjs</code>: <code>ScrollBar</code> and <code>ScrollView</code></li><li><code>ui/components/keyboard/</code>: keyboard key and key group components</li><li><code>ui/components/gauge.mjs</code>: <code>BarGauge</code></li><li><code>ui/components/shapes/2d/</code>: shape base, circle, and square</li><li><code>ui/components/lists.mjs</code>: <code>SortableList</code> and <code>ExpandableList</code></li><li><code>ui/components/controls/</code>: checklist and tabs</li><li><code>ui/components/graphics/</code>: progress and graphics exports</li><li><code>ui/components/charting/</code>: chart data, chart visualization, grid, and area/bar/base/line/pie/scatter renderers</li><li><code>ui/components/staging/</code>: staged components and SASS pending stabilization or migration</li><li><code>ui/examples/</code>: runnable browser demos</li><li><code>ui/tests/</code>: Node test files for tabs, smoke coverage, and component base behavior</li></ul><p class=\"docs-section-docs\">Module docs: <code>ui/readme.md</code>, <code>ui/examples/readme.md</code></p>",
-            "files": [
-                "ui/readme.md",
-                "ui/examples/readme.md",
-                "ui/index.mjs",
-                "ui/component.mjs",
-                "ui/components/scroll.mjs",
-                "ui/components/keyboard/",
-                "ui/components/gauge.mjs",
-                "ui/components/shapes/2d/",
-                "ui/components/lists.mjs",
-                "ui/components/controls/",
-                "ui/components/graphics/",
-                "ui/components/charting/",
-                "ui/components/staging/",
-                "ui/examples/",
-                "ui/tests/"
-            ]
+            "body": "<ul><li><code>ui/index.mjs</code>: package export root</li><li><code>ui/component.mjs</code>: primary component base class</li><li><code>ui/components/scroll.mjs</code>: <code>ScrollBar</code> and <code>ScrollView</code></li><li><code>ui/components/keyboard/</code>: keyboard key and key group components</li><li><code>ui/components/gauge.mjs</code>: <code>BarGauge</code></li><li><code>ui/components/shapes/2d/</code>: shape base, circle, and square</li><li><code>ui/components/lists.mjs</code>: <code>SortableList</code> and <code>ExpandableList</code></li><li><code>ui/components/controls/</code>: checklist and tabs</li><li><code>ui/components/graphics/</code>: progress and graphics exports</li><li><code>ui/components/charting/</code>: chart data, chart visualization, grid, and area/bar/base/line/pie/scatter renderers</li><li><code>ui/components/staging/</code>: staged components and SASS pending stabilization or migration</li><li><code>ui/examples/</code>: runnable browser demos</li><li><code>ui/tests/</code>: Node test files for tabs, smoke coverage, and component base behavior</li></ul><p class=\"docs-section-docs\">Module docs: <code>ui/readme.md</code>, <code>ui/examples/readme.md</code></p>"
         },
         {
             "tpl": "section",
             "id": "animation",
             "name": "animation/",
             "summary": "Timeline-driven animation package. This is the current source of truth for animation orchestration.",
-            "body": "<ul><li><code>animation/index.mjs</code>: package export root</li><li><code>animation/timeline.mjs</code>, <code>time.mjs</code>, <code>tween.mjs</code>, <code>timeline-stepper.mjs</code>, <code>easing.mjs</code>, <code>history.mjs</code>: core timeline, timing, tweening, easing, stepping, and history helpers</li><li><code>animation/anchor.mjs</code>, <code>angles.mjs</code>, <code>body-target.mjs</code>, <code>path-to-bezier.mjs</code>, <code>utils.mjs</code>: geometry and animation utilities</li><li><code>animation/controllers/</code>: ramp/throttle controller exports</li><li><code>animation/properties/</code>: scalar/vector/position/rotation/scale/size/velocity/balanced property primitives</li><li><code>animation/particles/</code>: particle, emitter, and world modules</li><li><code>animation/components/</code>: DOM animation components such as body, body2d, background, camera, container, layer, marker, minimap, loop, particle world, sprite, stage, stats, timeline controls, and viewer</li><li><code>animation/components/canvas/</code>: canvas animation helpers and assets</li><li><code>animation/graphics/</code>: WebGL, matrix, projection, particle state, sprite sheet, and graphics exports</li><li><code>animation/examples/</code>: docs, lab pages, playground pages, and runnable examples</li><li><code>animation/backups/</code>: dated backup snapshots for particle-system work</li></ul><p class=\"docs-section-docs\">Module docs: <code>animation/README.md</code>, <code>animation/properties/README.md</code>, <code>animation/properties/VECTOR_USAGE.md</code></p>",
-            "files": [
-                "animation/README.md",
-                "animation/index.mjs",
-                "animation/timeline.mjs",
-                "animation/tween.mjs",
-                "animation/easing.mjs",
-                "animation/properties/",
-                "animation/particles/",
-                "animation/components/",
-                "animation/components/canvas/",
-                "animation/graphics/",
-                "animation/examples/",
-                "animation/backups/"
-            ]
+            "body": "<ul><li><code>animation/index.mjs</code>: package export root</li><li><code>animation/timeline.mjs</code>, <code>time.mjs</code>, <code>tween.mjs</code>, <code>timeline-stepper.mjs</code>, <code>easing.mjs</code>, <code>history.mjs</code>: core timeline, timing, tweening, easing, stepping, and history helpers</li><li><code>animation/anchor.mjs</code>, <code>angles.mjs</code>, <code>body-target.mjs</code>, <code>path-to-bezier.mjs</code>, <code>utils.mjs</code>: geometry and animation utilities</li><li><code>animation/controllers/</code>: ramp/throttle controller exports</li><li><code>animation/properties/</code>: scalar/vector/position/rotation/scale/size/velocity/balanced property primitives</li><li><code>animation/particles/</code>: particle, emitter, and world modules</li><li><code>animation/components/</code>: DOM animation components such as body, body2d, background, camera, container, layer, marker, minimap, loop, particle world, sprite, stage, stats, timeline controls, and viewer</li><li><code>animation/components/canvas/</code>: canvas animation helpers and assets</li><li><code>animation/graphics/</code>: WebGL, matrix, projection, particle state, sprite sheet, and graphics exports</li><li><code>animation/examples/</code>: docs, lab pages, playground pages, and runnable examples</li><li><code>animation/backups/</code>: dated backup snapshots for particle-system work</li></ul><p class=\"docs-section-docs\">Module docs: <code>animation/README.md</code>, <code>animation/properties/README.md</code>, <code>animation/properties/VECTOR_USAGE.md</code></p>"
         },
         {
             "tpl": "section",
             "id": "brand",
             "name": "brand/",
             "summary": "Brand assets, logos, fonts, and SCSS style sources.",
-            "body": "<ul><li>Logo/icon source and exported assets: SVG, PNG, JPG, and AI files</li><li><code>brand/fonts/</code>: bundled web fonts and demos</li><li><code>brand/style/</code>: SCSS source for default, docs, forms, Juice, pages, and playground preview styling</li></ul>",
-            "files": [
-                "brand/style/",
-                "brand/fonts/",
-                "brand/logo-long.svg"
-            ]
+            "body": "<ul><li>Logo/icon source and exported assets: SVG, PNG, JPG, and AI files</li><li><code>brand/fonts/</code>: bundled web fonts and demos</li><li><code>brand/style/</code>: SCSS source for default, docs, forms, Juice, pages, and playground preview styling</li></ul>"
         },
         {
             "tpl": "section",
             "id": "styles",
             "name": "styles/",
             "summary": "Standalone styles package.",
-            "body": "<ul><li><code>styles/scss/</code>: SCSS source and helpers</li><li><code>styles/build/</code>: compiled CSS output</li><li><code>styles/package.json</code>: package-local Sass build/watch scripts</li></ul><p>From <code>styles/</code>:</p>",
-            "files": [
-                "styles/package.json",
-                "styles/scss/",
-                "styles/build/"
-            ]
+            "body": "<ul><li><code>styles/scss/</code>: SCSS source and helpers</li><li><code>styles/build/</code>: compiled CSS output</li><li><code>styles/package.json</code>: package-local Sass build/watch scripts</li></ul><p>From <code>styles/</code>:</p>"
         },
         {
             "tpl": "code",
@@ -265,44 +183,6 @@
         {
             "tpl": "prose",
             "html": "<h2>Development Notes</h2><ul><li>Keep shared behavior anchored to one source of truth. The shared config module is <code>config/juice-config.mjs</code>; validation logic lives in <code>data/validate</code>; animation orchestration lives in <code>animation/</code>.</li><li>Prefer direct module imports from each section's package root when one exists, such as <code>animation/index.mjs</code> or <code>ui/index.mjs</code>.</li><li>Browser demos need to be served from the repository root so relative ES module imports resolve correctly.</li><li><code>node_modules/</code> and generated/build output are not project source sections.</li></ul>"
-        },
-        {
-            "tpl": "prose",
-            "html": "<h2>Module Readmes</h2>"
-        },
-        {
-            "tpl": "file-list",
-            "files": [
-                "core/README.md",
-                "data/README.md",
-                "data/validate/README.md",
-                "data/format/README.md",
-                "forms/README.md",
-                "forms/components/validation/README.md",
-                "ui/readme.md",
-                "ui/examples/readme.md",
-                "animation/README.md",
-                "animation/properties/README.md"
-            ]
-        },
-        {
-            "tpl": "prose",
-            "html": "<h2>Root Key Files</h2>"
-        },
-        {
-            "tpl": "file-list",
-            "files": [
-                "juice.js",
-                "config/juice-config.mjs",
-                "config/defaults.mjs",
-                "package.json",
-                "README.md",
-                ".build/load-docs.mjs"
-            ]
-        },
-        {
-            "tpl": "prose",
-            "html": "<p>Use the links above to browse each section and its files.</p>"
         }
     ]
 }
