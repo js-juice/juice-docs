@@ -858,6 +858,10 @@ body > main {
     height: 100%;
 }
 
+.component-preview-canvas.preview-expanded .component-preview-mount {
+    align-content: flex-start;
+}
+
 .component-preview-mount > * {
     --viewer-width: 100%;
     --viewer-height: 100%;

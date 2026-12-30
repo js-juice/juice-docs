@@ -465,7 +465,10 @@ function getPreviewCanvasBaseHeight(canvas) {
 
 function setPreviewCanvasHeight(canvas, baseHeight, contentHeight) {
     if (!canvas) return;
-    const next = Math.max(baseHeight, Math.ceil(contentHeight));
+    const required = Math.ceil(contentHeight);
+    const expanded = required > baseHeight;
+    const next = Math.max(baseHeight, required);
+    canvas.classList.toggle("preview-expanded", expanded);
     const value = next + "px";
     if (canvas.style.height !== value) canvas.style.height = value;
 }
