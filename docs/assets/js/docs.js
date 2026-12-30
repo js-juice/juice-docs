@@ -11,6 +11,7 @@ import {
 import { SHARED_INPUT_VARIABLES } from "./form-component-meta.js";
 import { highlightSource } from "./source-highlight.js";
 import { getAnimationComponentExample, renderAnimationExamplesGallery } from "./animation-previews.js";
+import { mountPlayground } from "./playground-view.js";
 
 window.juice = juice;
 
@@ -177,6 +178,9 @@ function parseRouteHash(rawHash) {
     const queryPart = queryIndex > -1 ? raw.slice(queryIndex + 1) : "";
     const segments = pathPart.split("/").map(safeDecode).filter(Boolean);
     if (!segments.length) return null;
+    if (segments[0].toLowerCase() === "playground") {
+        return { type: "playground", example: segments.slice(1).join("/") };
+    }
     const section = normalizeSection(segments[0]);
     if (!section) return null;
     const path = segments.slice(1).join("/");
@@ -798,6 +802,16 @@ async function openClass(dataset, { updateHash = true } = {}) {
 
 let hasAppliedRoute = false;
 
+async function openPlayground(exampleId = "") {
+    hideSourcePanel();
+    await renderTemplate("playground", { exampleId });
+    await renderDefaultSidebar();
+    for (const item of dom.headerNavLinks || []) item.parentNode.classList.remove("active");
+    dom.activeLink = null;
+    window.scrollTo(0, 0);
+    await mountPlayground(exampleId);
+}
+
 async function hasSectionContent(section) {
     try {
         const response = await fetch(new URL(CONTENT_DIR + "/" + section + ".json", location.href));
@@ -828,6 +842,11 @@ async function applyHashRoute() {
         hasAppliedRoute = true;
         return;
     }
+    if (route.type === "playground") {
+        hasAppliedRoute = true;
+        await openPlayground(route.example);
+        return;
+    }
     if (route.type === "section" && !(await hasSectionContent(route.section))) {
         await loadTplLink(new Event("load"), "index.json", { updateHash: false });
         hasAppliedRoute = true;
@@ -854,6 +873,13 @@ async function applyHashRoute() {
 }
 
 dom.sidebar.addEventListener("click", async (event) => {
+    const playgroundLink = event.target.closest(".sidebar-playground-link");
+    if (playgroundLink) {
+        event.preventDefault();
+        if (location.hash === "#playground") await openPlayground("");
+        else location.hash = "#playground";
+        return;
+    }
     const defaultLink = event.target.closest(".sidebar-default-link");
     if (defaultLink) {
         event.preventDefault();

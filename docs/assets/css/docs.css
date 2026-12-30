@@ -479,6 +479,25 @@ body > main {
     padding: 2rem;
 }
 
+.playground-page {
+    max-width: 1440px;
+    padding: 2rem;
+}
+
+.playground-error {
+    padding: 1rem;
+    border: 1px solid #f5c2be;
+    border-radius: 8px;
+    background: #fdecea;
+    color: #a1201a;
+}
+
+@media (max-width: 720px) {
+    .playground-page {
+        padding: 1rem;
+    }
+}
+
 .section-page h2,
 .class-page .module-title {
     margin: 0 0 1rem;
@@ -536,9 +555,34 @@ body > main {
 }
 
 .animation-example-card .animation-example-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
     padding: 0.85rem 1rem;
     background: #fff4ee;
     border-bottom: 1px solid #ecd9cf;
+}
+
+.animation-example-card .animation-example-head-copy {
+    min-width: 0;
+}
+
+.animation-example-playground-link {
+    flex: 0 0 auto;
+    padding: 0.35rem 0.7rem;
+    border: 1px solid #f05a28;
+    border-radius: 6px;
+    color: #c43f14;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.animation-example-playground-link:hover {
+    background: #f05a28;
+    color: #fff;
 }
 
 .animation-example-card .animation-example-head h3 {

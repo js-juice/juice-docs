@@ -144,8 +144,11 @@ export function renderAnimationExamplesGallery(section) {
         .map(
             (example) => `<article class="animation-example-card">
     <div class="animation-example-head">
-        <h3>${escapeHtml(example.title)}</h3>
-        <p>${escapeHtml(example.description)}</p>
+        <div class="animation-example-head-copy">
+            <h3>${escapeHtml(example.title)}</h3>
+            <p>${escapeHtml(example.description)}</p>
+        </div>
+        <a class="animation-example-playground-link" href="#playground/${escapeHtml(example.id)}">Open in Playground</a>
     </div>
     <div class="component-preview animation-example-preview" data-file="" data-tag="${escapeHtml(example.id)}" data-attributes="[]" data-preview-url="${escapeHtml(example.url)}" data-preview-height="${example.height}" data-preview-wrap="true" data-preview-markup="${escapeHtml(example.markup)}">
         <div class="component-preview-head">
