@@ -310,7 +310,7 @@
         },
         {
             "tpl": "prose",
-            "html": "<p>Use the links above to browse each section, or open the <a href=\"/js-juice/\">file browser</a> to read the source and examples directly.</p>"
+            "html": "<p>Use the links above to browse each section and its files.</p>"
         }
     ]
 }
