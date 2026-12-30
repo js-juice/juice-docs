@@ -1562,3 +1562,119 @@ body > main {
         box-shadow: -6px 0 20px rgba(0, 0, 0, 0.35);
     }
 }
+
+/* Docs prose, code, and file list blocks */
+.docs-prose {
+    max-width: 82ch;
+    margin-bottom: 1rem;
+    line-height: 1.65;
+}
+
+.docs-prose h2 {
+    margin: 2rem 0 0.75rem;
+    font-size: 1.35rem;
+    color: #1f1f22;
+}
+
+.docs-prose h3 {
+    margin: 1.5rem 0 0.4rem;
+    font-size: 1.05rem;
+    color: #1f1f22;
+}
+
+.docs-prose p {
+    margin: 0 0 1rem;
+}
+
+.docs-prose ul {
+    margin: 0 0 1rem;
+    padding-left: 1.25rem;
+}
+
+.docs-prose li {
+    margin: 0.3rem 0;
+}
+
+.docs-prose code,
+.docs-file-list code {
+    padding: 0.1rem 0.35rem;
+    border-radius: 4px;
+    background: var(--code-background);
+    font-family: var(--mono-font);
+    font-size: 0.88em;
+}
+
+.docs-code {
+    margin: 0 0 1.5rem;
+    border: 1px solid #2f2f36;
+    border-radius: 10px;
+    background: #1f1f22;
+    color: #f1f1f4;
+    overflow: hidden;
+    max-width: 82ch;
+}
+
+.docs-code-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.55rem 0.9rem;
+    background: #2a2a2e;
+    border-bottom: 1px solid #34343a;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.docs-code-title {
+    color: #ffb38f;
+}
+
+.docs-code-lang {
+    margin-left: auto;
+    color: #b8b8c0;
+    font-family: var(--mono-font);
+    text-transform: lowercase;
+}
+
+.docs-code-title:empty,
+.docs-code-lang:empty {
+    display: none;
+}
+
+.docs-code pre {
+    margin: 0;
+    padding: 1rem;
+    overflow-x: auto;
+}
+
+.docs-code code {
+    font-family: var(--mono-font);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    white-space: pre;
+    color: #f1f1f4;
+}
+
+.docs-file-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0 0 1.25rem;
+    padding: 0;
+    list-style: none;
+}
+
+.docs-file-list li {
+    margin: 0;
+}
+
+.docs-file-list code {
+    display: inline-block;
+    padding: 0.2rem 0.5rem;
+    border: 1px solid var(--border-color);
+    background: var(--card-background);
+    color: #44444a;
+}

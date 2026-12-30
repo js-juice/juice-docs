@@ -38,11 +38,26 @@ export async function renderTemplate(tpl, context = {}) {
     return html;
 }
 
+export async function renderBlock(block) {
+    if (!contentTemplate) throw new Error(JUICE_ERROR);
+    let blockTpl = block.tpl || "prose";
+    if (!blockTpl.endsWith(".html")) blockTpl += ".html";
+    return await contentTemplate.render("./" + blockTpl, block);
+}
+
 export async function renderContent(jsonPath, tpl = "content.html") {
     console.log(jsonPath, tpl);
     const context = await getContent(jsonPath);
     if (context.tpl) {
         tpl = context.tpl;
+    }
+    if (Array.isArray(context.blocks)) {
+        const rendered = [];
+        for (const block of context.blocks) {
+            rendered.push(await renderBlock(block));
+        }
+        context.content = rendered.join("
+");
     }
     console.log(context, tpl);
     return renderTemplate(tpl, context);
