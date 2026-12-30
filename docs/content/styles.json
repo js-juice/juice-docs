@@ -1,0 +1,7 @@
+{
+    "tpl": "juice-section",
+    "section": "Styles",
+    "description": "Standalone styles package.",
+    "content": "The Styles package contains SCSS source, helpers, compiled CSS output, and package-local Sass build scripts.",
+    "precompose": []
+}

@@ -1,0 +1,7 @@
+{
+    "tpl": "juice-section",
+    "section": "Data",
+    "description": "Data management modules for database access, models, validation, and formatting.",
+    "content": "The Data package provides database access, SQL building, models, validation, formatting, SQLite support, and examples.",
+    "precompose": []
+}

@@ -1,0 +1,7 @@
+{
+    "tpl": "juice-section",
+    "section": "UI",
+    "description": "Standalone UI component package extracted from older core components.",
+    "content": "The UI package provides a component base class and components for scroll, keyboard, gauges, shapes, lists, controls, graphics, charting, staging, examples, and tests.",
+    "precompose": []
+}

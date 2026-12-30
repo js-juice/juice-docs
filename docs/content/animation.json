@@ -1,0 +1,7 @@
+{
+    "tpl": "juice-section",
+    "section": "Animation",
+    "description": "Timeline-driven animation package. This is the current source of truth for animation orchestration.",
+    "content": "The Animation package provides timeline-driven animation orchestration, with modules for timelines, timing, tweening, easing, stepping, and history.",
+    "precompose": []
+}

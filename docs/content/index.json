@@ -134,7 +134,7 @@
         },
         {
             "tpl": "prose",
-            "html": "<h2>Root Entry Points</h2><p><code>juice.js</code> is the root framework entry point. Importing it creates the shared <code>juice</code> instance, which already has <code>juice.config</code> and <code>juice.currentFile(import.meta)</code>, plus dynamic import helpers, path helpers, event registration and dispatch, storage, queues, and class blending. No extra setup is required.</p><p><code>config/juice-config.mjs</code> is the shared configuration source for core, data, forms, and UI. It exports <code>configureJuice</code>, <code>extendJuiceConfig</code>, <code>getJuiceConfig</code>, <code>resetJuiceConfig</code>, and the <code>JUICE_CONFIG</code> proxy.</p>"
+            "html": "<h2 id=\"entry-points\">Root Entry Points</h2><p><code>juice.js</code> is the root framework entry point. Importing it creates the shared <code>juice</code> instance, which already has <code>juice.config</code> and <code>juice.currentFile(import.meta)</code>, plus dynamic import helpers, path helpers, event registration and dispatch, storage, queues, and class blending. No extra setup is required.</p><p><code>config/juice-config.mjs</code> is the shared configuration source for core, data, forms, and UI. It exports <code>configureJuice</code>, <code>extendJuiceConfig</code>, <code>getJuiceConfig</code>, <code>resetJuiceConfig</code>, and the <code>JUICE_CONFIG</code> proxy.</p>"
         },
         {
             "tpl": "code",
@@ -154,15 +154,15 @@
         },
         {
             "tpl": "prose",
-            "html": "<h2>Requirements</h2><p>Node.js with ES module support and npm. Sass is installed through the root dev dependencies for style builds. Install root dependencies with <code>npm install</code>.</p>"
+            "html": "<h2 id=\"requirements\">Requirements</h2><p>Node.js with ES module support and npm. Sass is installed through the root dev dependencies for style builds. Install root dependencies with <code>npm install</code>.</p>"
         },
         {
             "tpl": "prose",
-            "html": "<h2>Root Scripts</h2><p>Defined in root <code>package.json</code>:</p><ul><li><code>npm run docs:load</code>: load or refresh this documentation from <a href=\"https://github.com/js-juice/juice-docs\">juice-docs</a> into <code>docs/</code>.</li><li><code>npm run build</code>: build the repository manifest.</li><li><code>npm test</code>: run <code>ui/tests/*.test.mjs</code>.</li><li><code>npm run test:ui</code>: run <code>ui/tests/*.test.mjs</code>.</li><li><code>npm run manifest:animation-components</code>: run <code>animation/components/generate-component-manifest.mjs</code>.</li><li><code>npm run manifest:animation-docs</code>: generate the animation doc manifest.</li><li><code>npm run manifest:components</code>: generate the component manifest.</li><li><code>npm run make:forminput</code>: generate form input files.</li></ul>"
+            "html": "<h2 id=\"root-scripts\">Root Scripts</h2><p>Defined in root <code>package.json</code>:</p><ul><li><code>npm run docs:load</code>: load or refresh this documentation from <a href=\"https://github.com/js-juice/juice-docs\">juice-docs</a> into <code>docs/</code>.</li><li><code>npm run build</code>: build the repository manifest.</li><li><code>npm test</code>: run <code>ui/tests/*.test.mjs</code>.</li><li><code>npm run test:ui</code>: run <code>ui/tests/*.test.mjs</code>.</li><li><code>npm run manifest:animation-components</code>: run <code>animation/components/generate-component-manifest.mjs</code>.</li><li><code>npm run manifest:animation-docs</code>: generate the animation doc manifest.</li><li><code>npm run manifest:components</code>: generate the component manifest.</li><li><code>npm run make:forminput</code>: generate form input files.</li></ul>"
         },
         {
             "tpl": "prose",
-            "html": "<h2>Testing</h2><p>Run the root UI test suite:</p>"
+            "html": "<h2 id=\"testing\">Testing</h2><p>Run the root UI test suite:</p>"
         },
         {
             "tpl": "code",
@@ -182,7 +182,7 @@
         },
         {
             "tpl": "prose",
-            "html": "<h2>Development Notes</h2><ul><li>Keep shared behavior anchored to one source of truth. The shared config module is <code>config/juice-config.mjs</code>; validation logic lives in <code>data/validate</code>; animation orchestration lives in <code>animation/</code>.</li><li>Prefer direct module imports from each section's package root when one exists, such as <code>animation/index.mjs</code> or <code>ui/index.mjs</code>.</li><li>Browser demos need to be served from the repository root so relative ES module imports resolve correctly.</li><li><code>node_modules/</code> and generated/build output are not project source sections.</li></ul>"
+            "html": "<h2 id=\"development-notes\">Development Notes</h2><ul><li>Keep shared behavior anchored to one source of truth. The shared config module is <code>config/juice-config.mjs</code>; validation logic lives in <code>data/validate</code>; animation orchestration lives in <code>animation/</code>.</li><li>Prefer direct module imports from each section's package root when one exists, such as <code>animation/index.mjs</code> or <code>ui/index.mjs</code>.</li><li>Browser demos need to be served from the repository root so relative ES module imports resolve correctly.</li><li><code>node_modules/</code> and generated/build output are not project source sections.</li></ul>"
         }
     ]
 }
