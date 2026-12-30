@@ -295,7 +295,13 @@ async function loadTplLink(event, link, { updateHash = true } = {}) {
         if (updateHash) setRouteHash(`#${section}`);
     } else {
         await renderContent(path, tpl);
-        if (updateHash && path === "index.json") setRouteHash("");
+        if (path === "index.json") {
+            hideSourcePanel();
+            for (const item of dom.headerNavLinks || []) item.parentNode.classList.remove("active");
+            dom.activeLink = null;
+            window.scrollTo(0, 0);
+            if (updateHash) setRouteHash("");
+        }
     }
 
     return false;
