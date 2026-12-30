@@ -209,9 +209,16 @@ export const FORM_COMPONENT_META = {
     },
     "input-color": {
         valueInput:
-            "CSS color string in hex (3 or 6 digits), `rgb()`/`rgba()`, `hsl()`/`hsla()`, or `hsb()`. Invalid input falls back to `#000000`.",
+            "Color string in `hex`, `cmyk()`, `rgb()`/`rgba()`, `hsl()`/`hsla()`, or `hsb()`. Invalid input falls back to `#000000`.",
         valueOutput:
-            "Color string in the active format: `hex` (default), `rgb`, `rgba`, `hsl`, `hsla`, or `hsb`. `format` sets the active format and `formats` limits the available formats. The form submits the same string. Emits `eyedropper-request` with `detail: { input, value }`.",
+            "Color string in the format set by the `format` attribute: `hex` (default), `cmyk`, `rgb`, `rgba`, `hsl`, `hsla`, or `hsb`. The form submits the same string.",
+        inheritsInput: true
+    },
+    "input-color-picker": {
+        valueInput:
+            "Color string in `hex` (3 or 6 digits), `cmyk()`, `rgb()`/`rgba()`, `hsl()`/`hsla()`, or `hsb()`. Invalid input falls back to `#000000`.",
+        valueOutput:
+            "Color string in the active format: `hex` (default), `cmyk`, `rgb`, `rgba`, `hsl`, `hsla`, or `hsb`. `format` sets the active format and `formats` limits the available formats. The form submits the same string.",
         inheritsInput: true
     },
     "input-color-palette": {
