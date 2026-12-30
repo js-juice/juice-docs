@@ -120,13 +120,13 @@
             "id": "styles",
             "name": "styles/",
             "summary": "Standalone styles package.",
-            "body": "<ul><li><code>styles/scss/</code>: SCSS source and helpers</li><li><code>styles/build/</code>: compiled CSS output</li><li><code>styles/package.json</code>: package-local Sass build/watch scripts</li></ul><p>From <code>styles/</code>:</p>"
+            "body": "<ul><li><code>styles/scss/</code>: SCSS source and helpers</li><li><code>styles/build/</code>: compiled CSS output</li><li><code>styles/package.json</code>: package-local Sass build/watch scripts</li></ul><p>Install and run the styles package from <code>styles/</code> only when you use it:</p>"
         },
         {
             "tpl": "code",
             "title": "styles/ scripts",
             "language": "bash",
-            "code": "npm install\nnpm run build\nnpm run watch"
+            "code": "cd styles\nnpm install\nnpm run build\nnpm run watch"
         },
         {
             "tpl": "prose",
@@ -154,11 +154,11 @@
         },
         {
             "tpl": "prose",
-            "html": "<h2 id=\"requirements\">Requirements</h2><p>Node.js with ES module support and npm. Sass is installed through the root dev dependencies for style builds. Install root dependencies with <code>npm install</code>.</p>"
+            "html": "<h2 id=\"requirements\">Requirements</h2><p>Node.js with ES module support and npm. The root package has no dependencies, so no install is needed for the root. The styles package has its own dependencies (Sass and chokidar); install them from <code>styles/</code> only when you use that package.</p>"
         },
         {
             "tpl": "prose",
-            "html": "<h2 id=\"root-scripts\">Root Scripts</h2><p>Defined in root <code>package.json</code>:</p><ul><li><code>npm run docs:load</code>: load or refresh this documentation from <a href=\"https://github.com/js-juice/juice-docs\">juice-docs</a> into <code>docs/</code>.</li><li><code>npm run build</code>: build the repository manifest.</li><li><code>npm test</code>: run <code>ui/tests/*.test.mjs</code>.</li><li><code>npm run test:ui</code>: run <code>ui/tests/*.test.mjs</code>.</li><li><code>npm run manifest:animation-components</code>: run <code>animation/components/generate-component-manifest.mjs</code>.</li><li><code>npm run manifest:animation-docs</code>: generate the animation doc manifest.</li><li><code>npm run manifest:components</code>: generate the component manifest.</li><li><code>npm run make:forminput</code>: generate form input files.</li></ul>"
+            "html": "<h2 id=\"root-scripts\">Root Scripts</h2><p>Defined in root <code>package.json</code>:</p><ul><li><code>npm run styles:install</code>: install the styles package dependencies from <code>styles/</code>.</li><li><code>npm run docs:load</code>: load or refresh this documentation from <a href=\"https://github.com/js-juice/juice-docs\">juice-docs</a> into <code>docs/</code>.</li><li><code>npm run build</code>: build the repository manifest.</li><li><code>npm test</code>: run <code>ui/tests/*.test.mjs</code>.</li><li><code>npm run test:ui</code>: run <code>ui/tests/*.test.mjs</code>.</li><li><code>npm run manifest:animation-components</code>: run <code>animation/components/generate-component-manifest.mjs</code>.</li><li><code>npm run manifest:animation-docs</code>: generate the animation doc manifest.</li><li><code>npm run manifest:components</code>: generate the component manifest.</li><li><code>npm run make:forminput</code>: generate form input files.</li></ul>"
         },
         {
             "tpl": "prose",

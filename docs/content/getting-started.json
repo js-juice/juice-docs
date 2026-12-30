@@ -9,7 +9,17 @@
         },
         {
             "tpl": "prose",
-            "html": "<h2>Requirements</h2><ul><li>Node.js with ES module support</li><li>npm</li><li>Sass is installed through the root dev dependencies for brand/style builds</li></ul>"
+            "html": "<h2>Requirements</h2><ul><li>Node.js with ES module support</li><li>npm</li><li>The root package has no dependencies, so no install is needed for the root</li><li>The styles package has its own dependencies (Sass and chokidar); install them from <code>styles/</code> only when you use that package</li></ul>"
+        },
+        {
+            "tpl": "code",
+            "title": "Install styles dependencies (optional)",
+            "language": "bash",
+            "code": "npm run styles:install\ncd styles\nnpm install"
+        },
+        {
+            "tpl": "prose",
+            "html": "<p>Then build or watch the styles from <code>styles/</code> with <code>npm run build</code> or <code>npm run watch</code>.</p>"
         },
         {
             "tpl": "code",
