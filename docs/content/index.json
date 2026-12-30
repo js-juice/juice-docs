@@ -76,14 +76,6 @@
             ]
         },
         {
-            "tpl": "prose",
-            "html": "<p><strong>JS Juice</strong> is a custom JavaScript framework and development toolkit built to create the interactive systems behind web projects. It brings together reusable tools for animation, UI components, event handling, data management, DOM interaction, user input, and other browser-based behaviors into one cohesive codebase.</p><p>Rather than depending on large third-party libraries or prewritten scripts, JS Juice is built from the ground up around the way sites are designed and developed. It gives you precise control over both the underlying logic and the final user experience, so you can build custom interfaces, interactive experiences, transitions, controls, and application features in native JavaScript.</p><p>JS Juice is not simply a collection of isolated snippets. It is an ongoing foundation for building expressive, maintainable, and highly customized websites and applications, and it continues to evolve as new problems are solved and project-specific solutions become reusable systems. It is an ES module monorepo: Squeeze (the extraction tool) and this documentation application are separate repositories.</p>"
-        },
-        {
-            "tpl": "prose",
-            "html": "<h2>Repository Sections</h2>"
-        },
-        {
             "tpl": "section",
             "id": "core",
             "name": "core/",
