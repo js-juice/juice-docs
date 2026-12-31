@@ -360,14 +360,6 @@ if (!stage || !editor || !codeEl || !cssInput || !copyButton || !linearDot || !c
         renderEditor();
     }
 
-    stage.exampleState = {
-        get phase() {
-            return phase / DURATION_SECONDS;
-        },
-        get points() {
-            return points.map((point) => ({ x: point.x, y: point.y, slope: tangentById[point.id] || 0 }));
-        }
-    };
 
     copyButton.addEventListener("click", async () => {
         const text = cssInput.value || "";
