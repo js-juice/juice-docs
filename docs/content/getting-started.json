@@ -9,13 +9,17 @@
         },
         {
             "tpl": "prose",
-            "html": "<h2>1. Add Juice to your page</h2><p>Import the root entry point from a module script. Importing it creates the shared <code>juice</code> instance.</p>"
+            "html": "<h2>1. Add Juice to your page</h2><p>Serve your site with a static server, then import the root entry point from a module script. Importing it creates the shared <code>juice</code> instance.</p>"
         },
         {
             "tpl": "code",
-            "title": "Load Juice",
-            "language": "html",
-            "code": "<script type=\"module\">\n    import juice from \"./juice.js\";\n\n    juice.expose(); // Makes window.juice for inline scripts and console use.\n</script>"
+            "title": "Load Juice in a module script",
+            "language": "js",
+            "code": "import juice from \"./juice.js\";\n\n// Optional: makes window.juice for inline scripts and console use.\njuice.expose();"
+        },
+        {
+            "tpl": "prose",
+            "html": "<p>Put that code in a <code>&lt;script type=\"module\"&gt;</code> tag, or in your own module file. The path to <code>juice.js</code> must match where you host the Juice folder.</p>"
         },
         {
             "tpl": "prose",
@@ -43,9 +47,15 @@
         },
         {
             "tpl": "code",
-            "title": "UI component markup",
+            "title": "Tabs markup",
             "language": "html",
-            "code": "<ui-tabs active=\"overview\">\n    <ui-content name=\"overview\" label=\"Overview\">Overview content</ui-content>\n    <ui-content name=\"api\" label=\"API\">API content</ui-content>\n</ui-tabs>\n\n<script type=\"module\">\n    await juice.import(\"ui/components/controls/tabs\");\n</script>"
+            "code": "<ui-tabs active=\"overview\">\n    <ui-content name=\"overview\" label=\"Overview\">Overview content</ui-content>\n    <ui-content name=\"api\" label=\"API\">API content</ui-content>\n</ui-tabs>"
+        },
+        {
+            "tpl": "code",
+            "title": "Register the tabs components",
+            "language": "js",
+            "code": "await juice.import(\"ui/components/controls/tabs\");"
         },
         {
             "tpl": "prose",
@@ -53,9 +63,15 @@
         },
         {
             "tpl": "code",
-            "title": "Animation stage",
+            "title": "Stage markup",
             "language": "html",
-            "code": "<animation-stage id=\"stage\" width=\"100%\" height=\"100%\" background=\"#05265e\">\n    <div id=\"box\" style=\"width:54px;height:54px;border-radius:50%;background:#f9a825;\"></div>\n</animation-stage>\n<timeline-controls stage=\"#stage\"></timeline-controls>\n\n<script type=\"module\">\n    await juice.import(\"animation/components\", [\"stage\", \"timeline-controls\"]);\n\n    const stage = document.getElementById(\"stage\");\n    const box = document.getElementById(\"box\");\n\n    const animator = {\n        x: 0,\n        update(time) {\n            this.x = Math.sin(time.seconds * 2) * 100;\n        },\n        render() {\n            box.style.transform = `translateX(${this.x}px)`;\n        }\n    };\n\n    stage.addAnimator(animator);\n    stage.timeline?.play();\n</script>"
+            "code": "<animation-stage id=\"stage\" width=\"100%\" height=\"100%\" background=\"#05265e\">\n    <div id=\"box\" style=\"width:54px;height:54px;border-radius:50%;background:#f9a825;\"></div>\n</animation-stage>\n<timeline-controls stage=\"#stage\"></timeline-controls>"
+        },
+        {
+            "tpl": "code",
+            "title": "Start the animation",
+            "language": "js",
+            "code": "await juice.import(\"animation/components\", [\"stage\", \"timeline-controls\"]);\n\nconst stage = document.getElementById(\"stage\");\nconst box = document.getElementById(\"box\");\n\nconst animator = {\n    x: 0,\n    update(time) {\n        this.x = Math.sin(time.seconds * 2) * 100;\n    },\n    render() {\n        box.style.transform = `translateX(${this.x}px)`;\n    }\n};\n\nstage.addAnimator(animator);\nstage.timeline?.play();"
         },
         {
             "tpl": "prose",
