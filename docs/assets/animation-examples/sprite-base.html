@@ -84,9 +84,9 @@ animation-sprite {
  * @file examples/playground-examples/sprite-base/javascript.mjs
  * @description Animation module.
  */
-await import(new URL("animation/components/stage.mjs", window.juiceRoot).href);
-await import(new URL("animation/components/sprite.mjs", window.juiceRoot).href);
-await import(new URL("animation/components/timeline-controls.mjs", window.juiceRoot).href);
+await juice.import("animation/components/stage");
+await juice.import("animation/components/sprite");
+await juice.import("animation/components/timeline-controls");
 
 const stage = document.getElementById("stage");
 const sprite = document.getElementById("base");

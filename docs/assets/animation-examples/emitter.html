@@ -65,7 +65,7 @@ body {
     <span class="hint">Click the canvas to move the emitter.</span>
 </div>
 <script type="module">
-const { default: ParticleEmitter } = await import(new URL("animation/particles/emitter.mjs", window.juiceRoot).href);
+const { default: ParticleEmitter } = await juice.import("animation/particles/emitter");
 
 const wrap = document.querySelector(".canvas-wrap");
 const canvas = document.getElementById("emitter-canvas");

@@ -82,8 +82,8 @@ animation-stage::part(background) {
  * @file examples/playground-examples/stage/javascript.mjs
  * @description Animation module.
  */
-await import(new URL("animation/components/stage.mjs", window.juiceRoot).href);
-await import(new URL("animation/components/timeline-controls.mjs", window.juiceRoot).href);
+await juice.import("animation/components/stage");
+await juice.import("animation/components/timeline-controls");
 
 const stage = document.getElementById("stage");
 const probe = document.getElementById("probe");

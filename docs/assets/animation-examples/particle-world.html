@@ -67,7 +67,7 @@ particle-world {
     <span class="hint">Move the pointer to aim the target.</span>
 </div>
 <script type="module">
-await import(new URL("animation/components/particle-world.mjs", window.juiceRoot).href);
+await juice.import("animation/components/particle-world");
 
 const world = document.getElementById("world");
 const viewport = document.querySelector(".viewport");

@@ -79,11 +79,11 @@ rocket-sprite {
 <timeline-controls id="timeline-controls" stage="#stage"></timeline-controls>
 </div>
 <script type="module">
-await import(new URL("animation/components/stage.mjs", window.juiceRoot).href);
-await import(new URL("animation/components/timeline-controls.mjs", window.juiceRoot).href);
+await juice.import("animation/components/stage");
+await juice.import("animation/components/timeline-controls");
 
-const { AnimationSprite } = await import(new URL("animation/components/sprite.mjs", window.juiceRoot).href);
-const { default: SpriteSheet } = await import(new URL("animation/graphics/webgl/sprite-sheet.mjs", window.juiceRoot).href);
+const { AnimationSprite } = await juice.import("animation/components/sprite");
+const { default: SpriteSheet } = await juice.import("animation/graphics/webgl/sprite-sheet");
 
 const urls = {
     rocketSprite: new URL("./assets/rocket-yaw-sheet-med.png", document.baseURI).href

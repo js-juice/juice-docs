@@ -42,7 +42,7 @@ animation-canvas::part(canvas) {
     <animation-canvas id="canvas" width="420" height="220" fps="60"></animation-canvas>
 </div>
 <script type="module">
-await import(new URL("animation/components/canvas/animation-canvas.mjs", window.juiceRoot).href);
+await juice.import("animation/components/canvas/animation-canvas");
 
 const canvasComponent = document.getElementById("canvas");
 await customElements.whenDefined("animation-canvas");

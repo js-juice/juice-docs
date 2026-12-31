@@ -100,10 +100,10 @@ demo-moving-stage {
 <timeline-controls id="timeline-controls" stage="#stage"></timeline-controls>
 </div>
 <script type="module">
-await import(new URL("animation/components/stage.mjs", window.juiceRoot).href);
-await import(new URL("animation/components/viewer.mjs", window.juiceRoot).href);
-await import(new URL("animation/components/minimap.mjs", window.juiceRoot).href);
-await import(new URL("animation/components/timeline-controls.mjs", window.juiceRoot).href);
+await juice.import("animation/components/stage");
+await juice.import("animation/components/viewer");
+await juice.import("animation/components/minimap");
+await juice.import("animation/components/timeline-controls");
 
 const stage = document.getElementById("stage");
 const viewer = document.getElementById("viewer");

@@ -139,9 +139,9 @@ animation-stage::part(background) {
 <timeline-controls id="timeline-controls" stage="#stage" minspeed="0.1" maxspeed="4" stepspeed="0.1"></timeline-controls>
 </div>
 <script type="module">
-const { default: Easing } = await import(new URL("animation/easing.mjs", window.juiceRoot).href);
-await import(new URL("animation/components/stage.mjs", window.juiceRoot).href);
-await import(new URL("animation/components/timeline-controls.mjs", window.juiceRoot).href);
+const { default: Easing } = await juice.import("animation/easing");
+await juice.import("animation/components/stage");
+await juice.import("animation/components/timeline-controls");
 
 const DURATION_SECONDS = 2.4;
 const CURVE_SAMPLES = 28;
