@@ -1,55 +1,101 @@
 {
     "title": "Getting Started",
-    "description": "Install JS Juice, import it, and change the shared config.",
+    "description": "Import JS Juice, load components, and build your first page.",
     "tpl": "content",
     "blocks": [
         {
             "tpl": "prose",
-            "html": "<p>JS Juice is an ES module monorepo for the Juice JavaScript framework. It contains the core runtime, shared configuration, data utilities, form web components, UI components, animation systems, and brand assets.</p>"
+            "html": "<p>JS Juice is modular. You import the small runtime, then load only the components and modules your page needs with <code>juice.import()</code>. Each package can be loaded on its own, and components register their own custom HTML elements and styles.</p>"
         },
         {
             "tpl": "prose",
-            "html": "<h2>Requirements</h2><ul><li>Node.js with ES module support</li><li>npm</li><li>The root package has no dependencies, so no install is needed for the root</li><li>The styles package has its own dependencies (Sass and chokidar); install them from <code>styles/</code> only when you use that package</li></ul>"
+            "html": "<h2>1. Add Juice to your page</h2><p>Import the root entry point from a module script. Importing it creates the shared <code>juice</code> instance.</p>"
         },
         {
             "tpl": "code",
-            "title": "Install styles dependencies (optional)",
-            "language": "bash",
-            "code": "npm run styles:install\ncd styles\nnpm install"
+            "title": "Load Juice",
+            "language": "html",
+            "code": "<script type=\"module\">\n    import juice from \"./juice.js\";\n\n    juice.expose(); // Makes window.juice for inline scripts and console use.\n</script>"
         },
         {
             "tpl": "prose",
-            "html": "<p>Then build or watch the styles from <code>styles/</code> with <code>npm run build</code> or <code>npm run watch</code>.</p>"
+            "html": "<h2>2. Load components with juice.import()</h2><p>Call <code>juice.import()</code> with a package name to load that package. Package paths do not need a file extension; Juice adds <code>.mjs</code> for you.</p>"
         },
         {
             "tpl": "code",
-            "title": "Install root dependencies",
-            "language": "bash",
-            "code": "npm install"
-        },
-        {
-            "tpl": "prose",
-            "html": "<h2>Basic import</h2><p>Import the root framework entry point. Importing it creates the shared <code>juice</code> instance.</p>"
-        },
-        {
-            "tpl": "code",
-            "title": "Basic import",
+            "title": "Load a package",
             "language": "js",
-            "code": "import juice from \"./juice.js\";\n\nconst file = juice.currentFile(import.meta);"
+            "code": "// Registers all form components and returns the package exports.\nawait juice.import(\"forms\");\n\n// Load named exports from a package.\nconst { Easing, Tween } = await juice.import(\"animation\");\n\n// Load one module directly.\nconst { default: Accordion } = await juice.import(\"ui/components/accordion\");\n\n// Load several modules from the same folder in one call.\nawait juice.import(\"animation/components\", [\"stage\", \"timeline-controls\"]);"
         },
         {
             "tpl": "prose",
-            "html": "<h2>Change the shared configuration</h2><p>Merge options into <code>juice.config</code>:</p>"
+            "html": "<h2>3. Use form components</h2><p>After <code>juice.import(\"forms\")</code>, use the form elements directly in HTML. Validation runs from the <code>validation</code> attribute, and the shared form runtime is available as <code>window.JUICE_FORMS</code>.</p>"
+        },
+        {
+            "tpl": "code",
+            "title": "Form markup",
+            "language": "html",
+            "code": "<form>\n    <input-text name=\"username\" label=\"Username\" placeholder=\"Type a username\" required validation=\"min:3|max:20\"></input-text>\n    <input-checkbox name=\"subscribe\" label=\"Subscribe\" value=\"yes\"></input-checkbox>\n    <input-select name=\"country\" label=\"Country\" options=\"usa:USA, canada:Canada, mexico:Mexico\"></input-select>\n    <input-textarea name=\"about\" label=\"About\"></input-textarea>\n</form>"
+        },
+        {
+            "tpl": "prose",
+            "html": "<h2>4. Use UI components</h2><p>UI components are custom elements too. Import the component module, then write its tag in HTML. You can also hold the exported class and use it from JavaScript.</p>"
+        },
+        {
+            "tpl": "code",
+            "title": "UI component markup",
+            "language": "html",
+            "code": "<ui-tabs active=\"overview\">\n    <ui-content name=\"overview\" label=\"Overview\">Overview content</ui-content>\n    <ui-content name=\"api\" label=\"API\">API content</ui-content>\n</ui-tabs>\n\n<script type=\"module\">\n    await juice.import(\"ui/components/controls/tabs\");\n</script>"
+        },
+        {
+            "tpl": "prose",
+            "html": "<h2>5. Build an animation stage</h2><p>Animation components work the same way. Import the stage and any controls you need, then add an animator. The stage drives <code>update(time)</code> and <code>render()</code> on each frame.</p>"
+        },
+        {
+            "tpl": "code",
+            "title": "Animation stage",
+            "language": "html",
+            "code": "<animation-stage id=\"stage\" width=\"100%\" height=\"100%\" background=\"#05265e\">\n    <div id=\"box\" style=\"width:54px;height:54px;border-radius:50%;background:#f9a825;\"></div>\n</animation-stage>\n<timeline-controls stage=\"#stage\"></timeline-controls>\n\n<script type=\"module\">\n    await juice.import(\"animation/components\", [\"stage\", \"timeline-controls\"]);\n\n    const stage = document.getElementById(\"stage\");\n    const box = document.getElementById(\"box\");\n\n    const animator = {\n        x: 0,\n        update(time) {\n            this.x = Math.sin(time.seconds * 2) * 100;\n        },\n        render() {\n            box.style.transform = `translateX(${this.x}px)`;\n        }\n    };\n\n    stage.addAnimator(animator);\n    stage.timeline?.play();\n</script>"
+        },
+        {
+            "tpl": "prose",
+            "html": "<h2>6. Style your page</h2><p>Components bring their own styles, so you do not need the styles package to use them. Use the styles package when you want Juice's optional utility CSS, or write your own CSS. Juice can also inject CSS from JavaScript with <code>juice.styles()</code>.</p>"
+        },
+        {
+            "tpl": "code",
+            "title": "Use the optional styles package",
+            "language": "html",
+            "code": "<link rel=\"stylesheet\" href=\"./styles/build/default.css\">\n<link rel=\"stylesheet\" href=\"./styles/build/layout.css\">"
+        },
+        {
+            "tpl": "code",
+            "title": "Inject styles from JavaScript",
+            "language": "js",
+            "code": "const styles = juice.styles();\nstyles.append(\".card { padding: 1rem; border-radius: 0.5rem; }\");\n\n// Or target one element or shadow root.\njuice.styles(\"#demo\").append(\".demo { color: red; }\");"
+        },
+        {
+            "tpl": "prose",
+            "html": "<p>The styles package is source-only by default. To rebuild its CSS, install its Sass dependencies and run the build from <code>styles/</code>:</p>"
+        },
+        {
+            "tpl": "code",
+            "title": "Build styles",
+            "language": "bash",
+            "code": "npm run styles:install\ncd styles\nnpm run build"
+        },
+        {
+            "tpl": "prose",
+            "html": "<h2>7. Change shared configuration</h2><p>Packages share one configuration object. Merge your options into <code>juice.config</code>:</p>"
         },
         {
             "tpl": "code",
             "title": "Change the shared config",
             "language": "js",
-            "code": "import juice from \"./juice.js\";\n\njuice.config.merge({\n    forms: {\n        layout: {\n            maxColumns: 2\n        }\n    }\n});"
+            "code": "juice.config.merge({\n    forms: {\n        layout: {\n            maxColumns: 2\n        }\n    }\n});"
         },
         {
             "tpl": "prose",
-            "html": "<h2>Documentation</h2><p>Load or refresh this documentation with <code>npm run docs:load</code>. Then serve the Juice repository root and open the docs page.</p>"
+            "html": "<h2>Next steps</h2><p>Open the <a href=\"#playground\">playground</a> for runnable examples, or browse the Forms, UI, Animation, Data, and Core sections for the full list of modules and components.</p><p>To load or refresh this documentation locally, run <code>npm run docs:load</code> and serve the Juice repository root.</p>"
         }
     ]
 }
