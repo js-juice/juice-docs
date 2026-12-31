@@ -111,8 +111,7 @@ animation-stage::part(background) {
  * @file examples/playground-examples/timeline/javascript.mjs
  * @description Animation module.
  */
-await juice.import("animation/components/stage");
-await juice.import("animation/components/timeline-controls");
+await juice.import("animation/components", ["stage", "timeline-controls"]);
 
 const CYCLE_MS = 4000;
 

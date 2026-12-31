@@ -90,9 +90,7 @@ body > animation-stage {
  * @file examples/playground-examples/body/javascript.mjs
  * @description Animation module.
  */
-await juice.import("animation/components/animation-component");
-await juice.import("animation/components/stage");
-await juice.import("animation/components/timeline-controls");
+await juice.import("animation/components", ["animation-component", "stage", "timeline-controls"]);
 
 const stage = document.getElementById("stage");
 const body = document.getElementById("body");

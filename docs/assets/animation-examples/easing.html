@@ -140,8 +140,7 @@ animation-stage::part(background) {
 </div>
 <script type="module">
 const { default: Easing } = await juice.import("animation/easing");
-await juice.import("animation/components/stage");
-await juice.import("animation/components/timeline-controls");
+await juice.import("animation/components", ["stage", "timeline-controls"]);
 
 const DURATION_SECONDS = 2.4;
 const CURVE_SAMPLES = 28;
